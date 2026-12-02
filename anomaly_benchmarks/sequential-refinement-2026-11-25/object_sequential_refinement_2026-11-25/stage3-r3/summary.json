@@ -1,0 +1,4668 @@
+{
+  "protocol": {
+    "version": "object-comparison-v1",
+    "split": "development",
+    "time_tolerance_sec": 0.25,
+    "minimum_roi_iou": 0.2,
+    "matching": "one event per clip; one displayed candidate per event; extra candidates retained",
+    "primary": "end-to-end displayed candidate recall, regardless of candidate code",
+    "secondary": "matching candidate with expected code; partial/failed/unrun stay in denominator",
+    "max_new_requests": 20,
+    "max_new_video_sec": 120,
+    "normal_scope": "controlled transitions only; LaSOT originals are unlabeled review burden",
+    "native_lasot_fps": null,
+    "actual_ai_defects": 0
+  },
+  "plan_sha256": "a7840c040ff5da51861a6645ad9c1d424d6072a9f6df52a21b3e94e971c0f649",
+  "config_sha256": "de2d07a329a81b98faa8c8d276db9a7c41d3009054c1e8bec4d956df202bc1c4",
+  "samples": 20,
+  "evaluator_sha256": "a11597ba41badaf2936c2eaf011dede25248d5001d992a7a7d9f7540805e7d80",
+  "scope_status_counts": {
+    "synthetic_positive": {
+      "clips": 8,
+      "api_completed": 8,
+      "object_completed": 8,
+      "object_not_verifiable": 0,
+      "no_report": 0
+    },
+    "synthetic_control": {
+      "clips": 10,
+      "api_completed": 10,
+      "object_completed": 10,
+      "object_not_verifiable": 0,
+      "no_report": 0
+    },
+    "lasot_original": {
+      "clips": 2,
+      "api_completed": 2,
+      "object_completed": 0,
+      "object_not_verifiable": 2,
+      "no_report": 0
+    }
+  },
+  "synthetic_events": 8,
+  "detected_events": 8,
+  "event_recall_end_to_end": 1.0,
+  "by_kind": {
+    "disappear": {
+      "events": 2,
+      "detected": 2,
+      "code_detected": 2
+    },
+    "position": {
+      "events": 2,
+      "detected": 2,
+      "code_detected": 2
+    },
+    "area": {
+      "events": 2,
+      "detected": 2,
+      "code_detected": 2
+    },
+    "aspect": {
+      "events": 2,
+      "detected": 2,
+      "code_detected": 2
+    }
+  },
+  "synthetic_controls": 10,
+  "control_candidates": 0,
+  "control_clips_with_candidates": 0,
+  "control_candidates_per_clip": 0.0,
+  "original_review_candidates": 0,
+  "execution_counts": {
+    "partial": 2,
+    "succeeded": 18
+  },
+  "api_status_counts": {
+    "completed": 20
+  },
+  "new_logical_requests": 0,
+  "reused_original_requests": 20,
+  "results": [
+    {
+      "id": "original-book-10",
+      "stratum": "lasot_original",
+      "kind": "visible",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "partial",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 12,
+        "unresolved": 1
+      },
+      "target_pre_event_observed_fraction": null,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "skipped",
+        "observability": "not_verifiable",
+        "reason": "OBJECT_CONTEXT_UNRESOLVED;SEED_APPEARANCE_UNRESOLVED",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 15.603084046160802,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "75c04802c8a516b73e107c118ff0e4fc39363b56e20bd1bb8cbc7519a7d36da8",
+      "local_timings_sec": {
+        "decode": 1.5338733829557896,
+        "evidence": 3.5490375012159348e-06,
+        "object_analysis": 4.2121910431887954,
+        "render": 0.0162341829854995,
+        "total_before_publication": 5.76280496106483
+      },
+      "track_count": 8,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-book-10-steady",
+      "stratum": "controlled_synthetic",
+      "kind": "steady",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 1
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 15.544171754037961,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "d5e8a6a002746606c24bcda71eb385ae3bc35fcda0746d9b87cd3c5564c62e26",
+      "local_timings_sec": {
+        "decode": 0.3085133610293269,
+        "evidence": 4.292931407690048e-06,
+        "object_analysis": 0.05438295705243945,
+        "render": 0.003934937994927168,
+        "total_before_publication": 0.36731627117842436
+      },
+      "track_count": 1,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-book-10-occlusion",
+      "stratum": "controlled_synthetic",
+      "kind": "occlusion",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 3
+      },
+      "target_pre_event_observed_fraction": 0.0,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 15.770089108031243,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "f9d1e00b37c902fd7beab5e1e1803b09c1bc04009e133de795ff7e1911adcbe1",
+      "local_timings_sec": {
+        "decode": 0.27983739017508924,
+        "evidence": 3.4638214856386185e-06,
+        "object_analysis": 0.9349924270063639,
+        "render": 0.0035037859342992306,
+        "total_before_publication": 1.2188284541480243
+      },
+      "track_count": 3,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-book-10-exit",
+      "stratum": "controlled_synthetic",
+      "kind": "exit",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 1
+      },
+      "target_pre_event_observed_fraction": 0.7272727272727273,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7
+        ]
+      },
+      "api_total_session_sec": 20.238877452909946,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "64cfd052c2d9a75f8422e069a47fdc3e23791bab46dcc4704d8ce4ed942c53c1",
+      "local_timings_sec": {
+        "decode": 0.32120557012967765,
+        "evidence": 3.1921081244945526e-06,
+        "object_analysis": 1.2461590359453112,
+        "render": 0.03119607106782496,
+        "total_before_publication": 1.5990427799988538
+      },
+      "track_count": 1,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-book-10-cut",
+      "stratum": "controlled_synthetic",
+      "kind": "cut",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 1
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9
+        ]
+      },
+      "api_total_session_sec": 21.856730734929442,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "90e0f0c9ed1056039d93bef318b083262ad24fcca0f7758a89d71fb1107f3f16",
+      "local_timings_sec": {
+        "decode": 0.29969132598489523,
+        "evidence": 2.752058207988739e-06,
+        "object_analysis": 0.10688438802026212,
+        "render": 0.0038407910615205765,
+        "total_before_publication": 0.41090462799184024
+      },
+      "track_count": 1,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-book-10-camera",
+      "stratum": "controlled_synthetic",
+      "kind": "camera",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 1
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 23.27443040907383,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "b6c2e536c33699896eae7246ce45d5e4c6cf6f0b3c4bbf7b6432d323cf8ffcc6",
+      "local_timings_sec": {
+        "decode": 0.3001900708768517,
+        "evidence": 2.8139911592006683e-06,
+        "object_analysis": 0.00707706599496305,
+        "render": 0.0037663879338651896,
+        "total_before_publication": 0.3114962500985712
+      },
+      "track_count": 2,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-book-10-disappear",
+      "stratum": "controlled_synthetic",
+      "kind": "disappear",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 1,
+      "candidate_events": [
+        {
+          "track_id": "annotation-0-track-0",
+          "kind": "termination",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_TRACK_END"
+          ],
+          "start_sec": 2.9,
+          "end_sec": 3.1,
+          "bbox_xywh": [
+            178.855104,
+            113.3469252,
+            116.72993919999999,
+            134.90346960000002
+          ],
+          "context_times": [
+            2.9,
+            3.1
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "track_samples": 30,
+            "track_confidence": 0.53078413
+          },
+          "id": "object-000",
+          "status": "candidate",
+          "context_frame_times_sec": [
+            2.9,
+            3.1
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 26.048571428571428,
+            "background_static_mae": 0.0014534883720930232,
+            "background_fit_mae": 0.0014534883720930232,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "raw_ids": [
+            "object-raw-0000"
+          ],
+          "termination_refinement": {
+            "state": "unresolved",
+            "reason": "REACQUIRE_NO_UNIQUE_MATCH",
+            "matches": [
+              {
+                "state": "no_match",
+                "score": 0.4475533366203308,
+                "competitor_score": 0.44711288809776306,
+                "bbox_xywh": [
+                  153,
+                  24,
+                  59,
+                  121
+                ],
+                "evaluations": 128,
+                "source_bbox_xywh": [
+                  153.0,
+                  24.0,
+                  59.0,
+                  121.0
+                ]
+              }
+            ],
+            "reference_time_sec": 2.8
+          },
+          "displayed": true
+        }
+      ],
+      "raw_status_counts": {
+        "candidate": 1
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9
+        ]
+      },
+      "api_total_session_sec": 21.71231957897544,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "d10dfcab951fd448b9dc514888038607bec7e8d8c4706271b2b79dd54dfb48f2",
+      "local_timings_sec": {
+        "decode": 0.2950462850276381,
+        "evidence": 3.0458904802799225e-06,
+        "object_analysis": 1.1061817789450288,
+        "render": 0.007332683075219393,
+        "total_before_publication": 1.4090246071573347
+      },
+      "track_count": 1,
+      "events": [
+        {
+          "event_id": "synthetic-book-10-disappear-event",
+          "detected": true,
+          "code_detected": true,
+          "candidate_id": "object-000",
+          "roi_iou": 0.8833274999144273,
+          "onset_error_sec": -0.10000000000000009
+        }
+      ],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [
+        {
+          "candidate": 1
+        }
+      ],
+      "miss_diagnostics": [
+        []
+      ]
+    },
+    {
+      "id": "synthetic-book-10-position",
+      "stratum": "controlled_synthetic",
+      "kind": "position",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 1,
+      "candidate_events": [
+        {
+          "track_id": "annotation-0-track-0",
+          "kind": "termination",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_POSITION_JUMP"
+          ],
+          "start_sec": 2.966666666666667,
+          "end_sec": 3.0,
+          "bbox_xywh": [
+            178.855104,
+            113.3469252,
+            116.72993919999999,
+            134.90346960000002
+          ],
+          "context_times": [
+            2.966666666666667,
+            3.0
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "track_samples": 30,
+            "track_confidence": 0.5307833
+          },
+          "id": "object-000",
+          "status": "candidate",
+          "guard_refinement": {
+            "state": "supported",
+            "reason": "GUARD_STABLE_BACKGROUND_AND_GEOMETRY",
+            "onset": {
+              "state": "localized",
+              "reason": "ONSET_STABLE_ABRUPT_CHANGE",
+              "times_sec": [
+                2.6,
+                2.6333333333333333,
+                2.6666666666666665,
+                2.7,
+                2.7333333333333334,
+                2.7666666666666666,
+                2.8,
+                2.8333333333333335,
+                2.8666666666666667,
+                2.9,
+                2.933333333333333,
+                2.966666666666667,
+                3.0,
+                3.033333333333333,
+                3.066666666666667,
+                3.1,
+                3.1333333333333333,
+                3.1666666666666665,
+                3.2
+              ],
+              "step_mae": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.007619047537446022,
+                26.061904907226562,
+                0.0009523809421807528,
+                0.0019047618843615055,
+                0.0,
+                0.0,
+                0.0,
+                0.0009523809421807528
+              ],
+              "peak_share": 0.9995616674423218,
+              "stable_mae": 0.007619047537446022,
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 26.061904761904763,
+                "background_static_mae": 2.818313953488372,
+                "background_fit_mae": 2.818313953488372,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              },
+              "before_sec": 2.966666666666667,
+              "after_sec": 3.0
+            },
+            "appearance": {
+              "state": "reclassified",
+              "original_codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "codes": [
+                "OBJECT_POSITION_JUMP"
+              ],
+              "reference_score": 0.9999957084655762,
+              "matches": [
+                {
+                  "state": "matched",
+                  "score": 0.9946414232254028,
+                  "competitor_score": 0.31529781222343445,
+                  "bbox_xywh": [
+                    404,
+                    113,
+                    118,
+                    136
+                  ],
+                  "evaluations": 137,
+                  "reverse_score": 0.9946414232254028,
+                  "reverse_iou": 1.0,
+                  "source_bbox_xywh": [
+                    404.0,
+                    113.0,
+                    118.0,
+                    136.0
+                  ]
+                },
+                {
+                  "state": "matched",
+                  "score": 0.9946481585502625,
+                  "competitor_score": 0.3152642548084259,
+                  "bbox_xywh": [
+                    404,
+                    113,
+                    118,
+                    136
+                  ],
+                  "evaluations": 137,
+                  "reverse_score": 0.9946495294570923,
+                  "reverse_iou": 1.0,
+                  "source_bbox_xywh": [
+                    404.0,
+                    113.0,
+                    118.0,
+                    136.0
+                  ]
+                }
+              ],
+              "geometry": [
+                {
+                  "area_change": 0.0,
+                  "aspect_change": 0.0,
+                  "center_speed_diagonals": 12.55168217722627
+                },
+                {
+                  "area_change": 0.0,
+                  "aspect_change": 0.0,
+                  "center_speed_diagonals": 6.2758410886131495
+                }
+              ],
+              "frame_times_sec": [
+                2.966666666666667,
+                3.066666666666667,
+                3.1666666666666665
+              ],
+              "scope": "Appearance correspondence, not identity confirmation",
+              "reference_time_sec": 2.8666666666666667
+            },
+            "background": {
+              "state": "stable",
+              "support": 0.8158333333333333,
+              "max_mae": 0.0012768130745658835,
+              "max_changed_fraction": 0.0
+            },
+            "original": {
+              "track_id": "annotation-0-track-0",
+              "kind": "termination",
+              "shot_id": 0,
+              "codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "start_sec": 2.9,
+              "end_sec": 3.1,
+              "bbox_xywh": [
+                178.855104,
+                113.3469252,
+                116.72993919999999,
+                134.90346960000002
+              ],
+              "context_times": [
+                2.9,
+                3.1
+              ],
+              "guards": [
+                "SHOT_EDGE"
+              ],
+              "related_tracks": [],
+              "metrics": {
+                "track_samples": 30,
+                "track_confidence": 0.5307833
+              },
+              "id": "object-raw-0000",
+              "status": "deferred"
+            }
+          },
+          "context_frame_times_sec": [
+            2.966666666666667,
+            3.0
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 26.061904761904763,
+            "background_static_mae": 2.818313953488372,
+            "background_fit_mae": 2.818313953488372,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "termination_refinement": {
+            "state": "reclassified",
+            "original_codes": [
+              "OBJECT_TRACK_END"
+            ],
+            "codes": [
+              "OBJECT_POSITION_JUMP"
+            ],
+            "reference_score": 0.9999957084655762,
+            "matches": [
+              {
+                "state": "matched",
+                "score": 0.9946414232254028,
+                "competitor_score": 0.31529781222343445,
+                "bbox_xywh": [
+                  404,
+                  113,
+                  118,
+                  136
+                ],
+                "evaluations": 137,
+                "reverse_score": 0.9946414232254028,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  404.0,
+                  113.0,
+                  118.0,
+                  136.0
+                ]
+              },
+              {
+                "state": "matched",
+                "score": 0.9946481585502625,
+                "competitor_score": 0.3152642548084259,
+                "bbox_xywh": [
+                  404,
+                  113,
+                  118,
+                  136
+                ],
+                "evaluations": 137,
+                "reverse_score": 0.9946495294570923,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  404.0,
+                  113.0,
+                  118.0,
+                  136.0
+                ]
+              }
+            ],
+            "geometry": [
+              {
+                "area_change": 0.0,
+                "aspect_change": 0.0,
+                "center_speed_diagonals": 12.55168217722627
+              },
+              {
+                "area_change": 0.0,
+                "aspect_change": 0.0,
+                "center_speed_diagonals": 6.2758410886131495
+              }
+            ],
+            "frame_times_sec": [
+              2.966666666666667,
+              3.066666666666667,
+              3.1666666666666665
+            ],
+            "scope": "Appearance correspondence, not identity confirmation",
+            "reference_time_sec": 2.8666666666666667
+          },
+          "raw_ids": [
+            "object-raw-0000"
+          ],
+          "displayed": true
+        }
+      ],
+      "raw_status_counts": {
+        "candidate": 1,
+        "deferred": 1
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 15.046868753852323,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "7f492098352e12a70ebc9b620552d1c50ad5c4b7684c315fd5aea9744ec24239",
+      "local_timings_sec": {
+        "decode": 0.3330324918497354,
+        "evidence": 2.7620699256658554e-06,
+        "object_analysis": 2.286385560873896,
+        "render": 0.010033712955191731,
+        "total_before_publication": 2.6299224928952754
+      },
+      "track_count": 2,
+      "events": [
+        {
+          "event_id": "synthetic-book-10-position-event",
+          "detected": true,
+          "code_detected": true,
+          "candidate_id": "object-000",
+          "roi_iou": 0.8833274999144273,
+          "onset_error_sec": -0.033333333333333215
+        }
+      ],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [
+        {
+          "candidate": 1
+        }
+      ],
+      "miss_diagnostics": [
+        []
+      ]
+    },
+    {
+      "id": "synthetic-book-10-area",
+      "stratum": "controlled_synthetic",
+      "kind": "area",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 2,
+      "candidate_events": [
+        {
+          "track_id": "annotation-0-track-0",
+          "kind": "change",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_AREA_JUMP",
+            "OBJECT_IOU_DROP"
+          ],
+          "start_sec": 2.9,
+          "end_sec": 3.0,
+          "bbox_xywh": [
+            160.5323392,
+            88.705422,
+            159.58896640000003,
+            183.80752199999995
+          ],
+          "context_times": [
+            2.9,
+            3.0
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "delta_sec": 0.10000000000000009,
+            "area_change": 0.863001083530645,
+            "aspect_change": 0.003467907185431107,
+            "center_speed_diagonals": 0.17479017520008847,
+            "iou": 0.5367683405233782,
+            "iou_drop": 0.4631552062588302
+          },
+          "id": "object-000",
+          "status": "candidate",
+          "context_frame_times_sec": [
+            2.9,
+            3.0
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 28.45614945511157,
+            "background_static_mae": 0.0,
+            "background_fit_mae": 0.0,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "temporal_context": {
+            "state": "measured",
+            "times_sec": [
+              2.9,
+              2.933333333333333,
+              2.966666666666667,
+              3.0
+            ],
+            "step_mae": [
+              0.0,
+              0.011515863239765167,
+              35.01165008544922
+            ],
+            "peak_share": 0.9996711611747742,
+            "active_steps": 1,
+            "tile_count": 120,
+            "abrupt_tiles": 120,
+            "distributed_change": false
+          },
+          "recovery_context": {
+            "state": "unavailable",
+            "reason": "RECOVERY_ABRUPT_OR_UNMEASURED"
+          },
+          "raw_ids": [
+            "object-raw-0000"
+          ],
+          "switch_context": {
+            "state": "unresolved",
+            "reason": "SWITCH_ENDPOINT_NOT_PRESERVED",
+            "frame_times_sec": [
+              2.9,
+              2.933333333333333,
+              2.966666666666667,
+              3.0
+            ],
+            "paths": [],
+            "analysis_size": [
+              640,
+              360
+            ],
+            "source_size": [
+              640,
+              360
+            ],
+            "failed_match": {
+              "bbox_xywh": [
+                200,
+                137,
+                118,
+                136
+              ],
+              "score": 0.5122544169425964,
+              "margin": 0.1433391273021698,
+              "valid": false
+            }
+          },
+          "displayed": true
+        },
+        {
+          "track_id": "seed-0",
+          "kind": "termination",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_TRACK_END"
+          ],
+          "start_sec": 2.9,
+          "end_sec": 3.1,
+          "bbox_xywh": [
+            204.0,
+            104.0,
+            232.0,
+            62.0
+          ],
+          "context_times": [
+            2.9,
+            3.1
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "track_samples": 30,
+            "track_confidence": 1.0
+          },
+          "id": "object-001",
+          "status": "candidate",
+          "context_frame_times_sec": [
+            2.9,
+            3.1
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 16.426977687626774,
+            "background_static_mae": 2.8405172413793105,
+            "background_fit_mae": 2.8405172413793105,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "raw_ids": [
+            "seed-object-raw-0000"
+          ],
+          "termination_refinement": {
+            "state": "unresolved",
+            "reason": "REACQUIRE_NO_UNIQUE_MATCH",
+            "matches": [
+              {
+                "state": "no_match",
+                "score": 0.689201295375824,
+                "competitor_score": 0.6582598686218262,
+                "bbox_xywh": [
+                  230,
+                  110,
+                  203,
+                  48
+                ],
+                "evaluations": 145,
+                "source_bbox_xywh": [
+                  230.0,
+                  110.0,
+                  203.0,
+                  48.0
+                ]
+              }
+            ],
+            "reference_time_sec": 2.8
+          },
+          "displayed": true
+        }
+      ],
+      "raw_status_counts": {
+        "candidate": 2,
+        "deferred": 1
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 24.536154767032713,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "24776de03c12997fb321830893b76f3852ae232ceb0448c884c4847eb62795a2",
+      "local_timings_sec": {
+        "decode": 0.3187206860166043,
+        "evidence": 2.3921020328998566e-06,
+        "object_analysis": 2.0952911721542478,
+        "render": 0.01150621916167438,
+        "total_before_publication": 2.425982696004212
+      },
+      "track_count": 2,
+      "events": [
+        {
+          "event_id": "synthetic-book-10-area-event",
+          "detected": true,
+          "code_detected": true,
+          "candidate_id": "object-000",
+          "roi_iou": 0.9306716933454978,
+          "onset_error_sec": -0.10000000000000009
+        }
+      ],
+      "unmatched_displayed_candidates": 1,
+      "event_nearby_raw_statuses": [
+        {
+          "candidate": 1
+        }
+      ],
+      "miss_diagnostics": [
+        []
+      ]
+    },
+    {
+      "id": "synthetic-book-10-aspect",
+      "stratum": "controlled_synthetic",
+      "kind": "aspect",
+      "lineage": "lasot:book-10",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 1,
+      "candidate_events": [
+        {
+          "track_id": "annotation-0-track-0",
+          "kind": "change",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_ASPECT_JUMP",
+            "OBJECT_IOU_DROP"
+          ],
+          "start_sec": 2.9,
+          "end_sec": 3.0,
+          "bbox_xywh": [
+            148.8190528,
+            113.3469252,
+            178.44629120000002,
+            134.90346960000005
+          ],
+          "context_times": [
+            2.9,
+            3.0
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "delta_sec": 0.10000000000000009,
+            "area_change": 0.01653983090053268,
+            "aspect_change": 1.2989320415253922,
+            "center_speed_diagonals": 0.046621529826412204,
+            "iou": 0.49199332214575003,
+            "iou_drop": 0.5079012170191297
+          },
+          "id": "object-000",
+          "status": "candidate",
+          "context_frame_times_sec": [
+            2.9,
+            3.0
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 24.566349206349205,
+            "background_static_mae": 0.0030534351145038168,
+            "background_fit_mae": 0.0030534351145038168,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "temporal_context": {
+            "state": "measured",
+            "times_sec": [
+              2.9,
+              2.933333333333333,
+              2.966666666666667,
+              3.0
+            ],
+            "step_mae": [
+              0.0,
+              0.014093137346208096,
+              30.535621643066406
+            ],
+            "peak_share": 0.9995386600494385,
+            "active_steps": 1,
+            "tile_count": 99,
+            "abrupt_tiles": 85,
+            "distributed_change": false
+          },
+          "recovery_context": {
+            "state": "unavailable",
+            "reason": "RECOVERY_ABRUPT_OR_UNMEASURED"
+          },
+          "raw_ids": [
+            "object-raw-0000"
+          ],
+          "switch_context": {
+            "state": "unresolved",
+            "reason": "SWITCH_ENDPOINT_NOT_PRESERVED",
+            "frame_times_sec": [
+              2.9,
+              2.933333333333333,
+              2.966666666666667,
+              3.0
+            ],
+            "paths": [],
+            "analysis_size": [
+              640,
+              360
+            ],
+            "source_size": [
+              640,
+              360
+            ],
+            "failed_match": {
+              "bbox_xywh": [
+                208,
+                134,
+                118,
+                136
+              ],
+              "score": 0.31332287192344666,
+              "margin": 0.013216763734817505,
+              "valid": false
+            }
+          },
+          "displayed": true
+        }
+      ],
+      "raw_status_counts": {
+        "candidate": 1,
+        "deferred": 1
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 27.39917485998012,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "e6133f05338ff612f376913b62cd58a761993e590a6d9c2e608d75242548f4b6",
+      "local_timings_sec": {
+        "decode": 0.3031485939864069,
+        "evidence": 2.976972609758377e-06,
+        "object_analysis": 0.4223071050364524,
+        "render": 0.010118583915755153,
+        "total_before_publication": 0.7360374149866402
+      },
+      "track_count": 1,
+      "events": [
+        {
+          "event_id": "synthetic-book-10-aspect-event",
+          "detected": true,
+          "code_detected": true,
+          "candidate_id": "object-000",
+          "roi_iou": 0.5778252081638056,
+          "onset_error_sec": -0.10000000000000009
+        }
+      ],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [
+        {
+          "candidate": 1
+        }
+      ],
+      "miss_diagnostics": [
+        []
+      ]
+    },
+    {
+      "id": "original-person-1",
+      "stratum": "lasot_original",
+      "kind": "visible",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "partial",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 105,
+        "unresolved": 8
+      },
+      "target_pre_event_observed_fraction": null,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "skipped",
+        "observability": "not_verifiable",
+        "reason": "OBJECT_CONTEXT_UNRESOLVED",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 32.12300283298828,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "cc035089b6b45ad948961aebef715c5df8d9a5108958501f9e685c688ef8be76",
+      "local_timings_sec": {
+        "decode": 2.268459967104718,
+        "evidence": 3.16789373755455e-06,
+        "object_analysis": 3.7691886259708554,
+        "render": 0.0295786140486598,
+        "total_before_publication": 6.067753746174276
+      },
+      "track_count": 56,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-person-1-steady",
+      "stratum": "controlled_synthetic",
+      "kind": "steady",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 2
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 32.53469649795443,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "23aa80ed2a0cade2785c9922c0ada85ca5d59a883928e3c96e4c1fe26507931d",
+      "local_timings_sec": {
+        "decode": 0.3001878790091723,
+        "evidence": 2.9420480132102966e-06,
+        "object_analysis": 0.011396832996979356,
+        "render": 0.003439191961660981,
+        "total_before_publication": 0.31545264506712556
+      },
+      "track_count": 3,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-person-1-occlusion",
+      "stratum": "controlled_synthetic",
+      "kind": "occlusion",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 4
+      },
+      "target_pre_event_observed_fraction": 1.0,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 32.31348951603286,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "8b4d089ad36bdcd4f72eabfe7ca1b4273d92979cd1d3d3ba78db653591a00ef8",
+      "local_timings_sec": {
+        "decode": 0.2763253110460937,
+        "evidence": 3.308989107608795e-06,
+        "object_analysis": 20.114110953873023,
+        "render": 0.003140256041660905,
+        "total_before_publication": 20.394075392978266
+      },
+      "track_count": 4,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-person-1-exit",
+      "stratum": "controlled_synthetic",
+      "kind": "exit",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 7
+      },
+      "target_pre_event_observed_fraction": 1.0,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1
+        ]
+      },
+      "api_total_session_sec": 26.328237676993012,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "f2eea613f92a5b586a5d625ea5fdb69ead1d83f6340482d03f882ea32a641395",
+      "local_timings_sec": {
+        "decode": 0.29490117309615016,
+        "evidence": 2.7280766516923904e-06,
+        "object_analysis": 0.2066551079042256,
+        "render": 0.003652595914900303,
+        "total_before_publication": 0.5056761489249766
+      },
+      "track_count": 5,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-person-1-cut",
+      "stratum": "controlled_synthetic",
+      "kind": "cut",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 4
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 11.033572268905118,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "ae3a9d49084e2633346576ae0f5b9b9f7cddf301580c154166db248b536bfea1",
+      "local_timings_sec": {
+        "decode": 0.29615253093652427,
+        "evidence": 3.0759256333112717e-06,
+        "object_analysis": 0.1371605519670993,
+        "render": 0.004399034893140197,
+        "total_before_publication": 0.43818073300644755
+      },
+      "track_count": 5,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-person-1-camera",
+      "stratum": "controlled_synthetic",
+      "kind": "camera",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 0,
+      "candidate_events": [],
+      "raw_status_counts": {
+        "deferred": 4
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 21.20342313591391,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "924cb7f389e95335577d607230ccdf050feb65f3b69aefbd93a39288ba2ad8ec",
+      "local_timings_sec": {
+        "decode": 0.29684231407009065,
+        "evidence": 2.908986061811447e-06,
+        "object_analysis": 0.1708387490361929,
+        "render": 0.0036522040609270334,
+        "total_before_publication": 0.47181569202803075
+      },
+      "track_count": 5,
+      "events": [],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [],
+      "miss_diagnostics": []
+    },
+    {
+      "id": "synthetic-person-1-disappear",
+      "stratum": "controlled_synthetic",
+      "kind": "disappear",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 2,
+      "candidate_events": [
+        {
+          "track_id": "annotation-0-track-1",
+          "kind": "termination",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_TRACK_END"
+          ],
+          "start_sec": 2.9,
+          "end_sec": 3.1,
+          "bbox_xywh": [
+            190.1135232,
+            109.935252,
+            100.67810559999998,
+            137.3412024
+          ],
+          "context_times": [
+            2.9,
+            3.1
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "track_samples": 30,
+            "track_confidence": 0.51378995
+          },
+          "id": "object-001",
+          "status": "candidate",
+          "context_frame_times_sec": [
+            2.9,
+            3.1
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 37.64725274725275,
+            "background_static_mae": 0.004291845493562232,
+            "background_fit_mae": 0.004291845493562232,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "change_refinement": {
+            "state": "supported",
+            "reason": "PART_OVERLAP_AND_ABRUPT_ONSET",
+            "original": {
+              "track_id": "annotation-0-track-1",
+              "kind": "termination",
+              "shot_id": 0,
+              "codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "start_sec": 2.9,
+              "end_sec": 3.1,
+              "bbox_xywh": [
+                190.1135232,
+                109.935252,
+                100.67810559999998,
+                137.3412024
+              ],
+              "context_times": [
+                2.9,
+                3.1
+              ],
+              "guards": [],
+              "related_tracks": [],
+              "metrics": {
+                "track_samples": 30,
+                "track_confidence": 0.51378995
+              },
+              "id": "object-raw-0000",
+              "status": "candidate",
+              "context_frame_times_sec": [
+                2.9,
+                3.1
+              ],
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 37.64725274725275,
+                "background_static_mae": 0.004291845493562232,
+                "background_fit_mae": 0.004291845493562232,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              }
+            },
+            "part_reviews": [
+              {
+                "state": "whole_part_possible",
+                "track_id": "annotation-0-track-1",
+                "related_track": "annotation-0-track-0",
+                "time_sec": 2.9,
+                "sample_times_sec": [
+                  2.3,
+                  2.4,
+                  2.5,
+                  2.6,
+                  2.7,
+                  2.8,
+                  2.9
+                ],
+                "minimum_iou": 0.8173911536567615,
+                "offset_variation": 0.0003229294975835005,
+                "scale_variation": 0.006239765881935311,
+                "suppressed_guard": "OVERLAP_OCCLUSION_POSSIBLE",
+                "scope": "Co-located whole/part observations; other occluders and anomalies still checked"
+              }
+            ],
+            "onset": {
+              "state": "localized",
+              "reason": "ONSET_STABLE_ABRUPT_CHANGE",
+              "times_sec": [
+                2.5,
+                2.533333333333333,
+                2.566666666666667,
+                2.6,
+                2.6333333333333333,
+                2.6666666666666665,
+                2.7,
+                2.7333333333333334,
+                2.7666666666666666,
+                2.8,
+                2.8333333333333335,
+                2.8666666666666667,
+                2.9,
+                2.933333333333333,
+                2.966666666666667,
+                3.0,
+                3.033333333333333,
+                3.066666666666667,
+                3.1,
+                3.1333333333333333,
+                3.1666666666666665,
+                3.2
+              ],
+              "step_mae": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.021978022530674934,
+                37.663734436035156,
+                0.002197802299633622,
+                0.004395604599267244,
+                0.007692307699471712,
+                0.0,
+                0.0,
+                0.0032967033330351114
+              ],
+              "peak_share": 0.9989508986473083,
+              "stable_mae": 0.021978022530674934,
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 37.66373626373626,
+                "background_static_mae": 0.001430615164520744,
+                "background_fit_mae": 0.001430615164520744,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              },
+              "before_sec": 2.966666666666667,
+              "after_sec": 3.0
+            },
+            "frame_times_sec": [
+              2.5,
+              2.533333333333333,
+              2.566666666666667,
+              2.6,
+              2.6333333333333333,
+              2.6666666666666665,
+              2.7,
+              2.7333333333333334,
+              2.7666666666666666,
+              2.8,
+              2.8333333333333335,
+              2.8666666666666667,
+              2.9,
+              2.933333333333333,
+              2.966666666666667,
+              3.0,
+              3.033333333333333,
+              3.066666666666667,
+              3.1,
+              3.1333333333333333,
+              3.1666666666666665,
+              3.2
+            ]
+          },
+          "raw_ids": [
+            "object-raw-0000"
+          ],
+          "termination_refinement": {
+            "state": "unresolved",
+            "reason": "REACQUIRE_NO_UNIQUE_MATCH",
+            "matches": [
+              {
+                "state": "no_match",
+                "score": 0.47555306553840637,
+                "competitor_score": 0.4714958667755127,
+                "bbox_xywh": [
+                  513,
+                  191,
+                  65,
+                  161
+                ],
+                "evaluations": 144,
+                "source_bbox_xywh": [
+                  513.0,
+                  191.0,
+                  65.0,
+                  161.0
+                ]
+              }
+            ],
+            "reference_time_sec": 2.8
+          },
+          "displayed": true
+        },
+        {
+          "track_id": "annotation-0-track-0",
+          "kind": "termination",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_TRACK_END"
+          ],
+          "start_sec": 2.966666666666667,
+          "end_sec": 3.0,
+          "bbox_xywh": [
+            195.9471488,
+            115.02800280000001,
+            89.05212799999998,
+            127.0562112
+          ],
+          "context_times": [
+            2.966666666666667,
+            3.0
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "track_samples": 32,
+            "track_confidence": 0.9810741
+          },
+          "id": "object-000",
+          "status": "candidate",
+          "context_frame_times_sec": [
+            2.966666666666667,
+            3.0
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 42.11363636363637,
+            "background_static_mae": 0.001430615164520744,
+            "background_fit_mae": 0.001430615164520744,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "onset_refinement": {
+            "state": "localized",
+            "reason": "ONSET_STABLE_ABRUPT_CHANGE",
+            "times_sec": [
+              2.7,
+              2.7333333333333334,
+              2.7666666666666666,
+              2.8,
+              2.8333333333333335,
+              2.8666666666666667,
+              2.9,
+              2.933333333333333,
+              2.966666666666667,
+              3.0,
+              3.033333333333333,
+              3.066666666666667,
+              3.1,
+              3.1333333333333333,
+              3.1666666666666665,
+              3.2,
+              3.2333333333333334,
+              3.2666666666666666,
+              3.3
+            ],
+            "step_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.007905138656497002,
+              30.376811981201172,
+              0.003952569328248501,
+              0.003952569328248501,
+              0.005270092282444239,
+              0.0,
+              0.0,
+              0.003952569328248501,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_share": 0.9991766214370728,
+            "stable_mae": 0.014492753893136978,
+            "image_context": {
+              "state": "measured",
+              "patch_mae": 42.11363636363637,
+              "background_static_mae": 0.001430615164520744,
+              "background_fit_mae": 0.001430615164520744,
+              "scale": 1.0,
+              "dx_thumb_px": 0,
+              "dy_thumb_px": 0,
+              "camera_motion_possible": false,
+              "background_stable": true
+            },
+            "before_sec": 2.966666666666667,
+            "after_sec": 3.0,
+            "original": {
+              "start_sec": 3.1,
+              "end_sec": 3.3000000000000003,
+              "context_times": [
+                3.1,
+                3.3000000000000003
+              ],
+              "context_frame_times_sec": [
+                3.1,
+                3.3
+              ],
+              "bbox_xywh": [
+                190.7760832,
+                159.4650492,
+                89.0003648,
+                127.00041480000002
+              ],
+              "status": "deferred",
+              "guards": [
+                "LOCAL_CONTENT_PRESERVED"
+              ],
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 0.003952569169960474,
+                "background_static_mae": 0.0,
+                "background_fit_mae": 0.0,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              }
+            }
+          },
+          "raw_ids": [
+            "object-raw-0001"
+          ],
+          "termination_refinement": {
+            "state": "unresolved",
+            "reason": "REACQUIRE_NO_UNIQUE_MATCH",
+            "matches": [
+              {
+                "state": "no_match",
+                "score": 0.44268807768821716,
+                "competitor_score": 0.4420698285102844,
+                "bbox_xywh": [
+                  62,
+                  82,
+                  59,
+                  149
+                ],
+                "evaluations": 146,
+                "source_bbox_xywh": [
+                  62.0,
+                  82.0,
+                  59.0,
+                  149.0
+                ]
+              }
+            ],
+            "reference_time_sec": 2.8666666666666667
+          },
+          "displayed": true
+        }
+      ],
+      "raw_status_counts": {
+        "candidate": 2
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1
+        ]
+      },
+      "api_total_session_sec": 14.279876081040129,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "f19c175a61e2c29efa78d51ce382aa8296ab38354a9246d062cc48f880069d8a",
+      "local_timings_sec": {
+        "decode": 0.29416912607848644,
+        "evidence": 2.847053110599518e-06,
+        "object_analysis": 3.211959654930979,
+        "render": 0.036653297021985054,
+        "total_before_publication": 3.543332016095519
+      },
+      "track_count": 3,
+      "events": [
+        {
+          "event_id": "synthetic-person-1-disappear-event",
+          "detected": true,
+          "code_detected": true,
+          "candidate_id": "object-000",
+          "roi_iou": 0.9358664998327071,
+          "onset_error_sec": -0.033333333333333215
+        }
+      ],
+      "unmatched_displayed_candidates": 1,
+      "event_nearby_raw_statuses": [
+        {
+          "candidate": 2
+        }
+      ],
+      "miss_diagnostics": [
+        []
+      ]
+    },
+    {
+      "id": "synthetic-person-1-position",
+      "stratum": "controlled_synthetic",
+      "kind": "position",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 2,
+      "candidate_events": [
+        {
+          "track_id": "annotation-0-track-0",
+          "kind": "termination",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_POSITION_JUMP"
+          ],
+          "start_sec": 2.966666666666667,
+          "end_sec": 3.0,
+          "bbox_xywh": [
+            195.9471488,
+            115.02800280000001,
+            89.05212799999998,
+            127.0562112
+          ],
+          "context_times": [
+            2.966666666666667,
+            3.0
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "track_samples": 32,
+            "track_confidence": 0.981074
+          },
+          "id": "object-000",
+          "status": "candidate",
+          "context_frame_times_sec": [
+            2.966666666666667,
+            3.0
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 42.08585858585859,
+            "background_static_mae": 3.4091559370529327,
+            "background_fit_mae": 3.4091559370529327,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "onset_refinement": {
+            "state": "unavailable",
+            "reason": "ONSET_SHOT_OR_VIDEO_BOUNDARY"
+          },
+          "guard_refinement": {
+            "state": "supported",
+            "reason": "GUARD_STABLE_BACKGROUND_AND_GEOMETRY",
+            "onset": {
+              "state": "localized",
+              "reason": "ONSET_STABLE_ABRUPT_CHANGE",
+              "times_sec": [
+                2.8,
+                2.8333333333333335,
+                2.8666666666666667,
+                2.9,
+                2.933333333333333,
+                2.966666666666667,
+                3.0,
+                3.033333333333333,
+                3.066666666666667,
+                3.1,
+                3.1333333333333333,
+                3.1666666666666665,
+                3.2,
+                3.2333333333333334,
+                3.2666666666666666,
+                3.3,
+                3.3333333333333335,
+                3.3666666666666667,
+                3.4
+              ],
+              "step_mae": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.007575757801532745,
+                42.08585739135742,
+                0.0037878789007663727,
+                0.0025252525229007006,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "peak_share": 0.9996700882911682,
+              "stable_mae": 0.007575757801532745,
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 42.08585858585859,
+                "background_static_mae": 3.4091559370529327,
+                "background_fit_mae": 3.4091559370529327,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              },
+              "before_sec": 2.966666666666667,
+              "after_sec": 3.0
+            },
+            "appearance": {
+              "state": "reclassified",
+              "original_codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "codes": [
+                "OBJECT_POSITION_JUMP"
+              ],
+              "reference_score": 1.0,
+              "matches": [
+                {
+                  "state": "matched",
+                  "score": 0.9993964433670044,
+                  "competitor_score": 0.43681561946868896,
+                  "bbox_xywh": [
+                    419,
+                    115,
+                    90,
+                    128
+                  ],
+                  "evaluations": 135,
+                  "reverse_score": 0.999397873878479,
+                  "reverse_iou": 1.0,
+                  "source_bbox_xywh": [
+                    419.0,
+                    115.0,
+                    90.0,
+                    128.0
+                  ]
+                },
+                {
+                  "state": "matched",
+                  "score": 0.9993994832038879,
+                  "competitor_score": 0.4367910325527191,
+                  "bbox_xywh": [
+                    419,
+                    115,
+                    90,
+                    128
+                  ],
+                  "evaluations": 135,
+                  "reverse_score": 0.9993981122970581,
+                  "reverse_iou": 1.0,
+                  "source_bbox_xywh": [
+                    419.0,
+                    115.0,
+                    90.0,
+                    128.0
+                  ]
+                }
+              ],
+              "geometry": [
+                {
+                  "area_change": 0.0,
+                  "aspect_change": 0.0,
+                  "center_speed_diagonals": 14.315510271757468
+                },
+                {
+                  "area_change": 0.0,
+                  "aspect_change": 0.0,
+                  "center_speed_diagonals": 7.15775513587875
+                }
+              ],
+              "frame_times_sec": [
+                2.966666666666667,
+                3.066666666666667,
+                3.1666666666666665
+              ],
+              "scope": "Appearance correspondence, not identity confirmation",
+              "reference_time_sec": 2.8666666666666667
+            },
+            "background": {
+              "state": "stable",
+              "support": 0.8561111111111112,
+              "max_mae": 0.003163530175210902,
+              "max_changed_fraction": 0.0
+            },
+            "original": {
+              "track_id": "annotation-0-track-0",
+              "kind": "termination",
+              "shot_id": 1,
+              "codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "start_sec": 3.1,
+              "end_sec": 3.3000000000000003,
+              "bbox_xywh": [
+                190.7760832,
+                159.4650492,
+                89.0003648,
+                127.00041480000002
+              ],
+              "context_times": [
+                3.1,
+                3.3000000000000003
+              ],
+              "guards": [
+                "LOCAL_CONTENT_PRESERVED"
+              ],
+              "related_tracks": [],
+              "metrics": {
+                "track_samples": 32,
+                "track_confidence": 0.981074
+              },
+              "id": "object-raw-0001",
+              "status": "deferred",
+              "context_frame_times_sec": [
+                3.1,
+                3.3
+              ],
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 0.0,
+                "background_static_mae": 0.0028169014084507044,
+                "background_fit_mae": 0.0028169014084507044,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              },
+              "onset_refinement": {
+                "state": "unavailable",
+                "reason": "ONSET_SHOT_OR_VIDEO_BOUNDARY"
+              }
+            }
+          },
+          "termination_refinement": {
+            "state": "reclassified",
+            "original_codes": [
+              "OBJECT_TRACK_END"
+            ],
+            "codes": [
+              "OBJECT_POSITION_JUMP"
+            ],
+            "reference_score": 1.0,
+            "matches": [
+              {
+                "state": "matched",
+                "score": 0.9993964433670044,
+                "competitor_score": 0.43681561946868896,
+                "bbox_xywh": [
+                  419,
+                  115,
+                  90,
+                  128
+                ],
+                "evaluations": 135,
+                "reverse_score": 0.999397873878479,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  419.0,
+                  115.0,
+                  90.0,
+                  128.0
+                ]
+              },
+              {
+                "state": "matched",
+                "score": 0.9993994832038879,
+                "competitor_score": 0.4367910325527191,
+                "bbox_xywh": [
+                  419,
+                  115,
+                  90,
+                  128
+                ],
+                "evaluations": 135,
+                "reverse_score": 0.9993981122970581,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  419.0,
+                  115.0,
+                  90.0,
+                  128.0
+                ]
+              }
+            ],
+            "geometry": [
+              {
+                "area_change": 0.0,
+                "aspect_change": 0.0,
+                "center_speed_diagonals": 14.315510271757468
+              },
+              {
+                "area_change": 0.0,
+                "aspect_change": 0.0,
+                "center_speed_diagonals": 7.15775513587875
+              }
+            ],
+            "frame_times_sec": [
+              2.966666666666667,
+              3.066666666666667,
+              3.1666666666666665
+            ],
+            "scope": "Appearance correspondence, not identity confirmation",
+            "reference_time_sec": 2.8666666666666667
+          },
+          "raw_ids": [
+            "object-raw-0001"
+          ],
+          "displayed": true
+        },
+        {
+          "track_id": "annotation-0-track-1",
+          "kind": "termination",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_POSITION_JUMP"
+          ],
+          "start_sec": 2.966666666666667,
+          "end_sec": 3.0,
+          "bbox_xywh": [
+            190.11344640000002,
+            109.93452119999999,
+            100.67656960000001,
+            137.34274680000001
+          ],
+          "context_times": [
+            2.966666666666667,
+            3.0
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "track_samples": 30,
+            "track_confidence": 0.5137865
+          },
+          "id": "object-001",
+          "status": "candidate",
+          "guard_refinement": {
+            "state": "supported",
+            "reason": "GUARD_STABLE_BACKGROUND_AND_GEOMETRY",
+            "onset": {
+              "state": "localized",
+              "reason": "ONSET_STABLE_ABRUPT_CHANGE",
+              "times_sec": [
+                2.6,
+                2.6333333333333333,
+                2.6666666666666665,
+                2.7,
+                2.7333333333333334,
+                2.7666666666666666,
+                2.8,
+                2.8333333333333335,
+                2.8666666666666667,
+                2.9,
+                2.933333333333333,
+                2.966666666666667,
+                3.0,
+                3.033333333333333,
+                3.066666666666667,
+                3.1,
+                3.1333333333333333,
+                3.1666666666666665,
+                3.2
+              ],
+              "step_mae": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.021978022530674934,
+                37.630767822265625,
+                0.004395604599267244,
+                0.004395604599267244,
+                0.001098901149816811,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "peak_share": 0.9991538524627686,
+              "stable_mae": 0.021978022530674934,
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 37.63076923076923,
+                "background_static_mae": 3.4091559370529327,
+                "background_fit_mae": 3.4091559370529327,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              },
+              "before_sec": 2.966666666666667,
+              "after_sec": 3.0
+            },
+            "appearance": {
+              "state": "reclassified",
+              "original_codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "codes": [
+                "OBJECT_POSITION_JUMP"
+              ],
+              "reference_score": 0.999969482421875,
+              "matches": [
+                {
+                  "state": "matched",
+                  "score": 0.9959667325019836,
+                  "competitor_score": 0.4522913694381714,
+                  "bbox_xywh": [
+                    414,
+                    109,
+                    101,
+                    139
+                  ],
+                  "evaluations": 137,
+                  "reverse_score": 0.995964527130127,
+                  "reverse_iou": 1.0,
+                  "source_bbox_xywh": [
+                    414.0,
+                    109.0,
+                    101.0,
+                    139.0
+                  ]
+                },
+                {
+                  "state": "matched",
+                  "score": 0.9959622621536255,
+                  "competitor_score": 0.45228609442710876,
+                  "bbox_xywh": [
+                    414,
+                    109,
+                    101,
+                    139
+                  ],
+                  "evaluations": 137,
+                  "reverse_score": 0.9959611892700195,
+                  "reverse_iou": 1.0,
+                  "source_bbox_xywh": [
+                    414.0,
+                    109.0,
+                    101.0,
+                    139.0
+                  ]
+                }
+              ],
+              "geometry": [
+                {
+                  "area_change": 0.0,
+                  "aspect_change": 0.0,
+                  "center_speed_diagonals": 13.03692389829869
+                },
+                {
+                  "area_change": 0.0,
+                  "aspect_change": 0.0,
+                  "center_speed_diagonals": 6.51846194914936
+                }
+              ],
+              "frame_times_sec": [
+                2.966666666666667,
+                3.066666666666667,
+                3.1666666666666665
+              ],
+              "scope": "Appearance correspondence, not identity confirmation",
+              "reference_time_sec": 2.8666666666666667
+            },
+            "background": {
+              "state": "stable",
+              "support": 0.8375,
+              "max_mae": 0.0014096185737976783,
+              "max_changed_fraction": 0.0
+            },
+            "original": {
+              "track_id": "annotation-0-track-1",
+              "kind": "termination",
+              "shot_id": 0,
+              "codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "start_sec": 2.9,
+              "end_sec": 3.1,
+              "bbox_xywh": [
+                190.11344640000002,
+                109.93452119999999,
+                100.67656960000001,
+                137.34274680000001
+              ],
+              "context_times": [
+                2.9,
+                3.1
+              ],
+              "guards": [
+                "SHOT_EDGE"
+              ],
+              "related_tracks": [],
+              "metrics": {
+                "track_samples": 30,
+                "track_confidence": 0.5137865
+              },
+              "id": "object-raw-0000",
+              "status": "deferred"
+            }
+          },
+          "context_frame_times_sec": [
+            2.966666666666667,
+            3.0
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 37.63076923076923,
+            "background_static_mae": 3.4091559370529327,
+            "background_fit_mae": 3.4091559370529327,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "termination_refinement": {
+            "state": "reclassified",
+            "original_codes": [
+              "OBJECT_TRACK_END"
+            ],
+            "codes": [
+              "OBJECT_POSITION_JUMP"
+            ],
+            "reference_score": 0.999969482421875,
+            "matches": [
+              {
+                "state": "matched",
+                "score": 0.9959667325019836,
+                "competitor_score": 0.4522913694381714,
+                "bbox_xywh": [
+                  414,
+                  109,
+                  101,
+                  139
+                ],
+                "evaluations": 137,
+                "reverse_score": 0.995964527130127,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  414.0,
+                  109.0,
+                  101.0,
+                  139.0
+                ]
+              },
+              {
+                "state": "matched",
+                "score": 0.9959622621536255,
+                "competitor_score": 0.45228609442710876,
+                "bbox_xywh": [
+                  414,
+                  109,
+                  101,
+                  139
+                ],
+                "evaluations": 137,
+                "reverse_score": 0.9959611892700195,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  414.0,
+                  109.0,
+                  101.0,
+                  139.0
+                ]
+              }
+            ],
+            "geometry": [
+              {
+                "area_change": 0.0,
+                "aspect_change": 0.0,
+                "center_speed_diagonals": 13.03692389829869
+              },
+              {
+                "area_change": 0.0,
+                "aspect_change": 0.0,
+                "center_speed_diagonals": 6.51846194914936
+              }
+            ],
+            "frame_times_sec": [
+              2.966666666666667,
+              3.066666666666667,
+              3.1666666666666665
+            ],
+            "scope": "Appearance correspondence, not identity confirmation",
+            "reference_time_sec": 2.8666666666666667
+          },
+          "raw_ids": [
+            "object-raw-0000"
+          ],
+          "displayed": true
+        }
+      ],
+      "raw_status_counts": {
+        "candidate": 2,
+        "deferred": 2
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 27.704049461055547,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "778ef6e54a139a894e1113e35ec06733b8b3ad392b2d4bf13e50773f3bc4b14f",
+      "local_timings_sec": {
+        "decode": 0.2937432290054858,
+        "evidence": 2.4670735001564026e-06,
+        "object_analysis": 3.916642081923783,
+        "render": 0.01075515290722251,
+        "total_before_publication": 4.2216605469584465
+      },
+      "track_count": 5,
+      "events": [
+        {
+          "event_id": "synthetic-person-1-position-event",
+          "detected": true,
+          "code_detected": true,
+          "candidate_id": "object-000",
+          "roi_iou": 0.9358664998327071,
+          "onset_error_sec": -0.033333333333333215
+        }
+      ],
+      "unmatched_displayed_candidates": 1,
+      "event_nearby_raw_statuses": [
+        {
+          "candidate": 2
+        }
+      ],
+      "miss_diagnostics": [
+        []
+      ]
+    },
+    {
+      "id": "synthetic-person-1-area",
+      "stratum": "controlled_synthetic",
+      "kind": "area",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 2,
+      "candidate_events": [
+        {
+          "track_id": "annotation-0-track-1",
+          "kind": "termination",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_AREA_JUMP"
+          ],
+          "start_sec": 2.9,
+          "end_sec": 3.1,
+          "bbox_xywh": [
+            190.1116544,
+            109.93319999999999,
+            100.675776,
+            137.33809200000002
+          ],
+          "context_times": [
+            2.9,
+            3.1
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "track_samples": 30,
+            "track_confidence": 0.5137624,
+            "reacquisition_min_score": 0.95614093542099
+          },
+          "id": "object-001",
+          "status": "candidate",
+          "context_frame_times_sec": [
+            2.9,
+            3.1
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 32.77032967032967,
+            "background_static_mae": 0.05150214592274678,
+            "background_fit_mae": 0.05150214592274678,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "change_refinement": {
+            "state": "supported",
+            "reason": "PART_OVERLAP_AND_ABRUPT_ONSET",
+            "original": {
+              "track_id": "annotation-0-track-1",
+              "kind": "termination",
+              "shot_id": 0,
+              "codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "start_sec": 2.9,
+              "end_sec": 3.1,
+              "bbox_xywh": [
+                190.1116544,
+                109.93319999999999,
+                100.675776,
+                137.33809200000002
+              ],
+              "context_times": [
+                2.9,
+                3.1
+              ],
+              "guards": [],
+              "related_tracks": [],
+              "metrics": {
+                "track_samples": 30,
+                "track_confidence": 0.5137624
+              },
+              "id": "object-raw-0000",
+              "status": "candidate",
+              "context_frame_times_sec": [
+                2.9,
+                3.1
+              ],
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 32.77032967032967,
+                "background_static_mae": 0.05150214592274678,
+                "background_fit_mae": 0.05150214592274678,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              }
+            },
+            "part_reviews": [
+              {
+                "state": "whole_part_possible",
+                "track_id": "annotation-0-track-1",
+                "related_track": "annotation-0-track-0",
+                "time_sec": 2.9,
+                "sample_times_sec": [
+                  2.3,
+                  2.4,
+                  2.5,
+                  2.6,
+                  2.7,
+                  2.8,
+                  2.9
+                ],
+                "minimum_iou": 0.8174185652153353,
+                "offset_variation": 0.00030980734433904485,
+                "scale_variation": 0.006247175146725792,
+                "suppressed_guard": "OVERLAP_OCCLUSION_POSSIBLE",
+                "scope": "Co-located whole/part observations; other occluders and anomalies still checked"
+              }
+            ],
+            "onset": {
+              "state": "localized",
+              "reason": "ONSET_STABLE_ABRUPT_CHANGE",
+              "times_sec": [
+                2.5,
+                2.533333333333333,
+                2.566666666666667,
+                2.6,
+                2.6333333333333333,
+                2.6666666666666665,
+                2.7,
+                2.7333333333333334,
+                2.7666666666666666,
+                2.8,
+                2.8333333333333335,
+                2.8666666666666667,
+                2.9,
+                2.933333333333333,
+                2.966666666666667,
+                3.0,
+                3.033333333333333,
+                3.066666666666667,
+                3.1,
+                3.1333333333333333,
+                3.1666666666666665,
+                3.2
+              ],
+              "step_mae": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                32.77362823486328,
+                0.0,
+                0.0,
+                0.023076923564076424,
+                0.005494505632668734,
+                0.006593406666070223,
+                0.012087912298738956
+              ],
+              "peak_share": 0.9985604286193848,
+              "stable_mae": 0.024175824597477913,
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 32.77362637362637,
+                "background_static_mae": 0.055793991416309016,
+                "background_fit_mae": 0.055793991416309016,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              },
+              "before_sec": 2.966666666666667,
+              "after_sec": 3.0
+            },
+            "frame_times_sec": [
+              2.5,
+              2.533333333333333,
+              2.566666666666667,
+              2.6,
+              2.6333333333333333,
+              2.6666666666666665,
+              2.7,
+              2.7333333333333334,
+              2.7666666666666666,
+              2.8,
+              2.8333333333333335,
+              2.8666666666666667,
+              2.9,
+              2.933333333333333,
+              2.966666666666667,
+              3.0,
+              3.033333333333333,
+              3.066666666666667,
+              3.1,
+              3.1333333333333333,
+              3.1666666666666665,
+              3.2
+            ]
+          },
+          "raw_ids": [
+            "object-raw-0000"
+          ],
+          "termination_refinement": {
+            "state": "reclassified",
+            "original_codes": [
+              "OBJECT_TRACK_END"
+            ],
+            "codes": [
+              "OBJECT_AREA_JUMP"
+            ],
+            "reference_score": 0.9999995827674866,
+            "matches": [
+              {
+                "state": "matched",
+                "score": 0.95614093542099,
+                "competitor_score": 0.4636140763759613,
+                "bbox_xywh": [
+                  169,
+                  81,
+                  142,
+                  194
+                ],
+                "evaluations": 145,
+                "reverse_score": 0.9591105580329895,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  169.0,
+                  81.0,
+                  142.0,
+                  194.0
+                ]
+              },
+              {
+                "state": "matched",
+                "score": 0.9562739729881287,
+                "competitor_score": 0.4636140763759613,
+                "bbox_xywh": [
+                  169,
+                  81,
+                  142,
+                  194
+                ],
+                "evaluations": 145,
+                "reverse_score": 0.9592493176460266,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  169.0,
+                  81.0,
+                  142.0,
+                  194.0
+                ]
+              }
+            ],
+            "geometry": [
+              {
+                "area_change": 0.9622480233634874,
+                "aspect_change": 0.007349188527099981,
+                "center_speed_diagonals": 0.04115400577812484
+              },
+              {
+                "area_change": 0.9622480233634874,
+                "aspect_change": 0.007349188527099981,
+                "center_speed_diagonals": 0.02057700288906242
+              }
+            ],
+            "frame_times_sec": [
+              2.9,
+              3.0,
+              3.1
+            ],
+            "scope": "Appearance correspondence, not identity confirmation",
+            "reference_time_sec": 2.8
+          },
+          "displayed": true
+        },
+        {
+          "track_id": "annotation-0-track-0",
+          "kind": "change",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_AREA_JUMP"
+          ],
+          "start_sec": 2.966666666666667,
+          "end_sec": 3.0,
+          "bbox_xywh": [
+            195.9474368,
+            115.0252452,
+            89.05217919999998,
+            127.0559844
+          ],
+          "context_times": [
+            2.966666666666667,
+            3.0
+          ],
+          "guards": [],
+          "related_tracks": [],
+          "metrics": {
+            "delta_sec": 0.10000000000000009,
+            "area_change": 0.6298250360393844,
+            "aspect_change": 0.039119223870792585,
+            "center_speed_diagonals": 0.08937681037060648,
+            "iou": 0.6135627922553493,
+            "iou_drop": 0.28966943390847744
+          },
+          "id": "object-000",
+          "status": "candidate",
+          "context_frame_times_sec": [
+            2.966666666666667,
+            3.0
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 31.75378787878788,
+            "background_static_mae": 0.055793991416309016,
+            "background_fit_mae": 0.055793991416309016,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "change_refinement": {
+            "state": "supported",
+            "reason": "CHANGE_DELAYED_GEOMETRY",
+            "original": {
+              "track_id": "annotation-0-track-0",
+              "kind": "change",
+              "shot_id": 0,
+              "codes": [
+                "OBJECT_AREA_JUMP"
+              ],
+              "start_sec": 3.1,
+              "end_sec": 3.2,
+              "bbox_xywh": [
+                179.438848,
+                87.6383136,
+                122.07253760000003,
+                181.5020424
+              ],
+              "context_times": [
+                3.1,
+                3.2
+              ],
+              "guards": [
+                "LOCAL_CONTENT_PRESERVED"
+              ],
+              "related_tracks": [],
+              "metrics": {
+                "delta_sec": 0.10000000000000009,
+                "area_change": 0.6298250360393844,
+                "aspect_change": 0.039119223870792585,
+                "center_speed_diagonals": 0.08937681037060648,
+                "iou": 0.6135627922553493,
+                "iou_drop": 0.28966943390847744
+              },
+              "id": "object-raw-0001",
+              "status": "deferred",
+              "context_frame_times_sec": [
+                3.1,
+                3.2
+              ],
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 0.00997340425531915,
+                "background_static_mae": 0.0015527950310559005,
+                "background_fit_mae": 0.0015527950310559005,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              }
+            },
+            "part_reviews": [],
+            "onset": {
+              "state": "localized",
+              "reason": "ONSET_STABLE_ABRUPT_CHANGE",
+              "times_sec": [
+                2.7,
+                2.7333333333333334,
+                2.7666666666666666,
+                2.8,
+                2.8333333333333335,
+                2.8666666666666667,
+                2.9,
+                2.933333333333333,
+                2.966666666666667,
+                3.0,
+                3.033333333333333,
+                3.066666666666667,
+                3.1,
+                3.1333333333333333,
+                3.1666666666666665,
+                3.2,
+                3.2333333333333334,
+                3.2666666666666666,
+                3.3
+              ],
+              "step_mae": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0013297871919348836,
+                40.28923034667969,
+                0.0,
+                0.0,
+                0.019946807995438576,
+                0.0033244681544601917,
+                0.0046542552299797535,
+                0.007313829846680164,
+                0.013962766155600548,
+                0.005984042771160603,
+                0.0013297871919348836
+              ],
+              "peak_share": 0.998566210269928,
+              "stable_mae": 0.029255319386720657,
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 40.28922872340426,
+                "background_static_mae": 0.0,
+                "background_fit_mae": 0.0,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              },
+              "before_sec": 2.966666666666667,
+              "after_sec": 3.0
+            },
+            "geometry": {
+              "state": "supported",
+              "reason": "GUARD_STABLE_BACKGROUND_AND_GEOMETRY",
+              "onset": {
+                "state": "localized",
+                "reason": "ONSET_STABLE_ABRUPT_CHANGE",
+                "times_sec": [
+                  2.7,
+                  2.7333333333333334,
+                  2.7666666666666666,
+                  2.8,
+                  2.8333333333333335,
+                  2.8666666666666667,
+                  2.9,
+                  2.933333333333333,
+                  2.966666666666667,
+                  3.0,
+                  3.033333333333333,
+                  3.066666666666667,
+                  3.1,
+                  3.1333333333333333,
+                  3.1666666666666665,
+                  3.2,
+                  3.2333333333333334,
+                  3.2666666666666666,
+                  3.3
+                ],
+                "step_mae": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  31.753787994384766,
+                  0.0,
+                  0.0,
+                  0.02651515230536461,
+                  0.00631313119083643,
+                  0.007575757801532745,
+                  0.013888888992369175,
+                  0.02525252476334572,
+                  0.011363636702299118,
+                  0.0025252525229007006
+                ],
+                "peak_share": 0.9970661401748657,
+                "stable_mae": 0.0416666679084301,
+                "image_context": {
+                  "state": "measured",
+                  "patch_mae": 31.75378787878788,
+                  "background_static_mae": 0.055793991416309016,
+                  "background_fit_mae": 0.055793991416309016,
+                  "scale": 1.0,
+                  "dx_thumb_px": 0,
+                  "dy_thumb_px": 0,
+                  "camera_motion_possible": false,
+                  "background_stable": true
+                },
+                "before_sec": 2.966666666666667,
+                "after_sec": 3.0
+              },
+              "appearance": {
+                "state": "reclassified",
+                "original_codes": [
+                  "OBJECT_TRACK_END"
+                ],
+                "codes": [
+                  "OBJECT_AREA_JUMP"
+                ],
+                "reference_score": 1.0,
+                "matches": [
+                  {
+                    "state": "matched",
+                    "score": 0.9969214797019958,
+                    "competitor_score": 0.45805373787879944,
+                    "bbox_xywh": [
+                      176,
+                      89,
+                      126,
+                      179
+                    ],
+                    "evaluations": 143,
+                    "reverse_score": 0.9969224333763123,
+                    "reverse_iou": 1.0,
+                    "source_bbox_xywh": [
+                      176.0,
+                      89.0,
+                      126.0,
+                      179.0
+                    ]
+                  },
+                  {
+                    "state": "matched",
+                    "score": 0.9969249367713928,
+                    "competitor_score": 0.458046555519104,
+                    "bbox_xywh": [
+                      176,
+                      89,
+                      126,
+                      179
+                    ],
+                    "evaluations": 143,
+                    "reverse_score": 0.9969338178634644,
+                    "reverse_iou": 1.0,
+                    "source_bbox_xywh": [
+                      176.0,
+                      89.0,
+                      126.0,
+                      179.0
+                    ]
+                  }
+                ],
+                "geometry": [
+                  {
+                    "area_change": 0.9578125,
+                    "aspect_change": 0.0011173184357542443,
+                    "center_speed_diagonals": 0.07145190647376382
+                  },
+                  {
+                    "area_change": 0.9578125,
+                    "aspect_change": 0.0011173184357542443,
+                    "center_speed_diagonals": 0.035725953236881984
+                  }
+                ],
+                "frame_times_sec": [
+                  2.966666666666667,
+                  3.066666666666667,
+                  3.1666666666666665
+                ],
+                "scope": "Appearance correspondence, not identity confirmation",
+                "reference_time_sec": 2.8666666666666667
+              },
+              "background": {
+                "state": "stable",
+                "support": 0.8775,
+                "max_mae": 0.002849002849002849,
+                "max_changed_fraction": 0.0
+              }
+            },
+            "frame_times_sec": [
+              2.7,
+              2.7333333333333334,
+              2.7666666666666666,
+              2.8,
+              2.8333333333333335,
+              2.8666666666666667,
+              2.9,
+              2.933333333333333,
+              2.966666666666667,
+              3.0,
+              3.033333333333333,
+              3.066666666666667,
+              3.1,
+              3.1333333333333333,
+              3.1666666666666665,
+              3.2,
+              3.2333333333333334,
+              3.2666666666666666,
+              3.3
+            ]
+          },
+          "termination_refinement": {
+            "state": "reclassified",
+            "original_codes": [
+              "OBJECT_TRACK_END"
+            ],
+            "codes": [
+              "OBJECT_AREA_JUMP"
+            ],
+            "reference_score": 1.0,
+            "matches": [
+              {
+                "state": "matched",
+                "score": 0.9969214797019958,
+                "competitor_score": 0.45805373787879944,
+                "bbox_xywh": [
+                  176,
+                  89,
+                  126,
+                  179
+                ],
+                "evaluations": 143,
+                "reverse_score": 0.9969224333763123,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  176.0,
+                  89.0,
+                  126.0,
+                  179.0
+                ]
+              },
+              {
+                "state": "matched",
+                "score": 0.9969249367713928,
+                "competitor_score": 0.458046555519104,
+                "bbox_xywh": [
+                  176,
+                  89,
+                  126,
+                  179
+                ],
+                "evaluations": 143,
+                "reverse_score": 0.9969338178634644,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  176.0,
+                  89.0,
+                  126.0,
+                  179.0
+                ]
+              }
+            ],
+            "geometry": [
+              {
+                "area_change": 0.9578125,
+                "aspect_change": 0.0011173184357542443,
+                "center_speed_diagonals": 0.07145190647376382
+              },
+              {
+                "area_change": 0.9578125,
+                "aspect_change": 0.0011173184357542443,
+                "center_speed_diagonals": 0.035725953236881984
+              }
+            ],
+            "frame_times_sec": [
+              2.966666666666667,
+              3.066666666666667,
+              3.1666666666666665
+            ],
+            "scope": "Appearance correspondence, not identity confirmation",
+            "reference_time_sec": 2.8666666666666667
+          },
+          "recovery_context": {
+            "state": "unavailable",
+            "reason": "RECOVERY_ABRUPT_OR_UNMEASURED"
+          },
+          "raw_ids": [
+            "object-raw-0001"
+          ],
+          "switch_context": {
+            "state": "unavailable",
+            "reason": "SWITCH_CONTEXT_UNAVAILABLE"
+          },
+          "displayed": true
+        }
+      ],
+      "raw_status_counts": {
+        "candidate": 2,
+        "deferred": 1
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 14.020709827076644,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "7ca708be885d0a3453c05d827a647a7c35b9054726c63e16db2ffae009f77945",
+      "local_timings_sec": {
+        "decode": 0.2991059629712254,
+        "evidence": 2.866145223379135e-06,
+        "object_analysis": 5.221848353976384,
+        "render": 0.045066531049087644,
+        "total_before_publication": 5.566653724061325
+      },
+      "track_count": 3,
+      "events": [
+        {
+          "event_id": "synthetic-person-1-area-event",
+          "detected": true,
+          "code_detected": true,
+          "candidate_id": "object-000",
+          "roi_iou": 0.9358653673466665,
+          "onset_error_sec": -0.033333333333333215
+        }
+      ],
+      "unmatched_displayed_candidates": 1,
+      "event_nearby_raw_statuses": [
+        {
+          "candidate": 2
+        }
+      ],
+      "miss_diagnostics": [
+        []
+      ]
+    },
+    {
+      "id": "synthetic-person-1-aspect",
+      "stratum": "controlled_synthetic",
+      "kind": "aspect",
+      "lineage": "lasot:person-1",
+      "api_reused": true,
+      "api_status": "completed",
+      "execution": "succeeded",
+      "displayed_candidates": 1,
+      "candidate_events": [
+        {
+          "track_id": "annotation-0-track-1",
+          "kind": "termination",
+          "shot_id": 0,
+          "codes": [
+            "OBJECT_ASPECT_JUMP"
+          ],
+          "start_sec": 2.966666666666667,
+          "end_sec": 3.0,
+          "bbox_xywh": [
+            190.11421439999998,
+            109.935648,
+            100.6780608,
+            137.34116999999998
+          ],
+          "context_times": [
+            2.966666666666667,
+            3.0
+          ],
+          "guards": [],
+          "related_tracks": [
+            "annotation-0-track-3"
+          ],
+          "metrics": {
+            "track_samples": 30,
+            "track_confidence": 0.51379025
+          },
+          "id": "object-000",
+          "status": "candidate",
+          "guard_refinement": {
+            "state": "supported",
+            "reason": "GUARD_STABLE_BACKGROUND_AND_GEOMETRY",
+            "onset": {
+              "state": "localized",
+              "reason": "ONSET_STABLE_ABRUPT_CHANGE",
+              "times_sec": [
+                2.6,
+                2.6333333333333333,
+                2.6666666666666665,
+                2.7,
+                2.7333333333333334,
+                2.7666666666666666,
+                2.8,
+                2.8333333333333335,
+                2.8666666666666667,
+                2.9,
+                2.933333333333333,
+                2.966666666666667,
+                3.0,
+                3.033333333333333,
+                3.066666666666667,
+                3.1,
+                3.1333333333333333,
+                3.1666666666666665,
+                3.2
+              ],
+              "step_mae": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.008791209198534489,
+                38.0076904296875,
+                0.019780220463871956,
+                0.10109890252351761,
+                0.11098901182413101,
+                0.009890110231935978,
+                0.001098901149816811,
+                0.004395604599267244
+              ],
+              "peak_share": 0.9933084845542908,
+              "stable_mae": 0.09890110045671463,
+              "image_context": {
+                "state": "measured",
+                "patch_mae": 38.00769230769231,
+                "background_static_mae": 0.011444921316165951,
+                "background_fit_mae": 0.011444921316165951,
+                "scale": 1.0,
+                "dx_thumb_px": 0,
+                "dy_thumb_px": 0,
+                "camera_motion_possible": false,
+                "background_stable": true
+              },
+              "before_sec": 2.966666666666667,
+              "after_sec": 3.0
+            },
+            "appearance": {
+              "state": "reclassified",
+              "original_codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "codes": [
+                "OBJECT_ASPECT_JUMP"
+              ],
+              "reference_score": 0.9999916553497314,
+              "matches": [
+                {
+                  "state": "matched",
+                  "score": 0.9468019604682922,
+                  "competitor_score": 0.47136232256889343,
+                  "bbox_xywh": [
+                    160,
+                    136,
+                    161,
+                    87
+                  ],
+                  "evaluations": 140,
+                  "reverse_score": 0.9489349722862244,
+                  "reverse_iou": 1.0,
+                  "source_bbox_xywh": [
+                    160.0,
+                    136.0,
+                    161.0,
+                    87.0
+                  ]
+                },
+                {
+                  "state": "matched",
+                  "score": 0.9498358368873596,
+                  "competitor_score": 0.47132575511932373,
+                  "bbox_xywh": [
+                    160,
+                    136,
+                    161,
+                    87
+                  ],
+                  "evaluations": 140,
+                  "reverse_score": 0.9505956172943115,
+                  "reverse_iou": 1.0,
+                  "source_bbox_xywh": [
+                    160.0,
+                    136.0,
+                    161.0,
+                    87.0
+                  ]
+                }
+              ],
+              "geometry": [
+                {
+                  "area_change": 0.002279364627110203,
+                  "aspect_change": 1.5468305451234778,
+                  "center_speed_diagonals": 0.05820055311740487
+                },
+                {
+                  "area_change": 0.002279364627110203,
+                  "aspect_change": 1.5468305451234778,
+                  "center_speed_diagonals": 0.0291002765587025
+                }
+              ],
+              "frame_times_sec": [
+                2.966666666666667,
+                3.066666666666667,
+                3.1666666666666665
+              ],
+              "scope": "Appearance correspondence, not identity confirmation",
+              "reference_time_sec": 2.8666666666666667
+            },
+            "background": {
+              "state": "stable",
+              "support": 0.8916666666666667,
+              "max_mae": 0.005763239875389408,
+              "max_changed_fraction": 0.0
+            },
+            "original": {
+              "track_id": "annotation-0-track-1",
+              "kind": "termination",
+              "shot_id": 0,
+              "codes": [
+                "OBJECT_TRACK_END"
+              ],
+              "start_sec": 2.9,
+              "end_sec": 3.1,
+              "bbox_xywh": [
+                190.11421439999998,
+                109.935648,
+                100.6780608,
+                137.34116999999998
+              ],
+              "context_times": [
+                2.9,
+                3.1
+              ],
+              "guards": [
+                "OVERLAP_OCCLUSION_POSSIBLE"
+              ],
+              "related_tracks": [
+                "annotation-0-track-3"
+              ],
+              "metrics": {
+                "track_samples": 30,
+                "track_confidence": 0.51379025
+              },
+              "id": "object-raw-0000",
+              "status": "deferred"
+            }
+          },
+          "context_frame_times_sec": [
+            2.966666666666667,
+            3.0
+          ],
+          "image_context": {
+            "state": "measured",
+            "patch_mae": 38.00769230769231,
+            "background_static_mae": 0.011444921316165951,
+            "background_fit_mae": 0.011444921316165951,
+            "scale": 1.0,
+            "dx_thumb_px": 0,
+            "dy_thumb_px": 0,
+            "camera_motion_possible": false,
+            "background_stable": true
+          },
+          "termination_refinement": {
+            "state": "reclassified",
+            "original_codes": [
+              "OBJECT_TRACK_END"
+            ],
+            "codes": [
+              "OBJECT_ASPECT_JUMP"
+            ],
+            "reference_score": 0.9999916553497314,
+            "matches": [
+              {
+                "state": "matched",
+                "score": 0.9468019604682922,
+                "competitor_score": 0.47136232256889343,
+                "bbox_xywh": [
+                  160,
+                  136,
+                  161,
+                  87
+                ],
+                "evaluations": 140,
+                "reverse_score": 0.9489349722862244,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  160.0,
+                  136.0,
+                  161.0,
+                  87.0
+                ]
+              },
+              {
+                "state": "matched",
+                "score": 0.9498358368873596,
+                "competitor_score": 0.47132575511932373,
+                "bbox_xywh": [
+                  160,
+                  136,
+                  161,
+                  87
+                ],
+                "evaluations": 140,
+                "reverse_score": 0.9505956172943115,
+                "reverse_iou": 1.0,
+                "source_bbox_xywh": [
+                  160.0,
+                  136.0,
+                  161.0,
+                  87.0
+                ]
+              }
+            ],
+            "geometry": [
+              {
+                "area_change": 0.002279364627110203,
+                "aspect_change": 1.5468305451234778,
+                "center_speed_diagonals": 0.05820055311740487
+              },
+              {
+                "area_change": 0.002279364627110203,
+                "aspect_change": 1.5468305451234778,
+                "center_speed_diagonals": 0.0291002765587025
+              }
+            ],
+            "frame_times_sec": [
+              2.966666666666667,
+              3.066666666666667,
+              3.1666666666666665
+            ],
+            "scope": "Appearance correspondence, not identity confirmation",
+            "reference_time_sec": 2.8666666666666667
+          },
+          "raw_ids": [
+            "object-raw-0000"
+          ],
+          "displayed": true
+        }
+      ],
+      "raw_status_counts": {
+        "candidate": 1,
+        "deferred": 3
+      },
+      "target_pre_event_observed_fraction": 0.9333333333333333,
+      "coverage": {
+        "check_id": "object_temporal",
+        "required": true,
+        "execution": "completed",
+        "observability": "verifiable",
+        "reason": "OBJECT_TRACK_CANDIDATES_ONLY",
+        "inspected_times_sec": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          4.1,
+          4.2,
+          4.3,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0,
+          5.1,
+          5.2,
+          5.3,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9
+        ]
+      },
+      "api_total_session_sec": 10.808002477977425,
+      "logical_requests": 1,
+      "actual_cost_usd": null,
+      "report_sha256": "7bb418a6ea32633c68fa8b95aa3a5b581bbb7cd059d5d513160d7c5ff131b5b7",
+      "local_timings_sec": {
+        "decode": 0.31559206102974713,
+        "evidence": 2.296874299645424e-06,
+        "object_analysis": 2.3078567429911345,
+        "render": 0.009553962852805853,
+        "total_before_publication": 2.633538137888536
+      },
+      "track_count": 4,
+      "events": [
+        {
+          "event_id": "synthetic-person-1-aspect-event",
+          "detected": true,
+          "code_detected": true,
+          "candidate_id": "object-000",
+          "roi_iou": 0.8743608754205201,
+          "onset_error_sec": -0.033333333333333215
+        }
+      ],
+      "unmatched_displayed_candidates": 0,
+      "event_nearby_raw_statuses": [
+        {
+          "candidate": 1,
+          "deferred": 1
+        }
+      ],
+      "miss_diagnostics": [
+        []
+      ]
+    }
+  ]
+}

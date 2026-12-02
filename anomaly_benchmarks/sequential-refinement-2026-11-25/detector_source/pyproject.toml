@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "review-anomaly-v3"
+version = "0.25.1"
+description = "Independent AI anomaly review with visual and audio quality candidate detection"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "av>=14,<19",
+  "numpy>=2,<3",
+  "pillow>=11,<13",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+cloud = [
+  "google-auth>=2.37,<3",
+  "google-cloud-videointelligence>=2.16,<3",
+  "google-genai>=1.30,<3",
+  "anthropic[vertex]>=0.49,<2",
+]
+tracking = [
+    "opencv-python-headless>=4.10,<5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.9,<1", "jsonschema>=4.23,<5"]
+
+[project.scripts]
+anomaly-v3 = "review_anomaly_v3.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["review_anomaly_v3"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"config/default.yaml" = "review_anomaly_v3/default.yaml"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]

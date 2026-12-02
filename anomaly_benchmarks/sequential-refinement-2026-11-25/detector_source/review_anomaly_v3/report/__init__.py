@@ -1,0 +1,1 @@
+"""Standalone offline report rendering."""

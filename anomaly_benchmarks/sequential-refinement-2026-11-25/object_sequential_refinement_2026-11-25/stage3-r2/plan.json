@@ -1,0 +1,1142 @@
+{
+  "protocol": {
+    "version": "object-comparison-v1",
+    "split": "development",
+    "time_tolerance_sec": 0.25,
+    "minimum_roi_iou": 0.2,
+    "matching": "one event per clip; one displayed candidate per event; extra candidates retained",
+    "primary": "end-to-end displayed candidate recall, regardless of candidate code",
+    "secondary": "matching candidate with expected code; partial/failed/unrun stay in denominator",
+    "max_new_requests": 20,
+    "max_new_video_sec": 120,
+    "normal_scope": "controlled transitions only; LaSOT originals are unlabeled review burden",
+    "native_lasot_fps": null,
+    "actual_ai_defects": 0
+  },
+  "detector_files_sha256": {
+    "__init__.py": "7f40809cd4b9ffeb140d4dcc88d7b0a83d442d3e02c8dfb82bfaa7bb327f67ad",
+    "adapters/__init__.py": "d7f65af50f1b7c6af240378f511a30f58df6f1acf2bcdc58c55f7eada41a7c16",
+    "adapters/object_seed.py": "e5d66c5c737521a1c3ed3f805780cccc93437ca162c57d3b37c20e01a4aad204",
+    "adapters/physical.py": "2a4a8cb9f00dea0434b034d9e1c6c299f8485695dce063e421064b03e7bcb9d3",
+    "adapters/smoke.py": "f2aa23729fc02be9e06bb1797b474f1e9afb3a51b6fc99208cff6daae211c870",
+    "adapters/structure.py": "38df4af4f8c66eb74adfdf3da998e20b9595060cf10368b5e524ae280c416cec",
+    "adapters/texture.py": "7e437ea626bbda661e3fa867d0c346e4b444e315d235c6b8d72b7f9f20e39b05",
+    "adapters/video_baseline.py": "de38202c67f30fa0a79eb41f9c03d7ce122dfcb875eb9bbc1c8b90391d91c3b5",
+    "audio_pipeline.py": "84ec6c277f54bbd6083cf7a72c7101a9020adbaafb6fec1721dcd86f49497545",
+    "candidates/__init__.py": "f90a354d562f5039cbfa80c2789344f4bd8966e2f2b3dc6f132674e3533ea298",
+    "candidates/audio.py": "1ae68afeb1563ed4af32d0e3bd914317257e1462870698bbe5ea56796a532ccd",
+    "candidates/objects.py": "812e471e7594ff4aee5cdc428b68581e9c21190df047b451a461bbae7ca57e8d",
+    "candidates/visual.py": "023231220a83eedd76707555fc509e211f49d9a92de79d0bd155be305c9260cc",
+    "candidates/visual_support.py": "1175fe9d3946740a390bd716e52117342ce91a51348fb578c8a856d311cea300",
+    "candidates/whole_part.py": "ba2ec4c28e1fd4036e7e589b2ba1be1546bba9223d0c4fc7496a00212db394b3",
+    "cli.py": "7eb9ec7d445b10a7d301343e1105909f8afe47eea622bfd3b4a8185b2e14a330",
+    "config.py": "4cebbcea3de77e6043a499ae69e3f7ddd6e72eaf9c80223231351c6cb9c62337",
+    "evidence/__init__.py": "4e3bb88f7e215e18ec0ff8f4b14ee9e0a62d06bade46e7a2b77c2cd10504b18c",
+    "evidence/build.py": "2e251a7ae31c6c34313c982aac896a04736f31dc84870c862b4968c6574b1264",
+    "evidence/sampling.py": "12673914b28b0bd9f4f2fc738b13e819b8e6a85e42cf07b06268911b78123490",
+    "ingest/__init__.py": "a2ee291aea2f6f0420d3bc2bc21e8be14c457fed18dd459429113bc88b108079",
+    "ingest/coordinates.py": "0eb67e1fe90ef97e259971ed06b8d6b7c06d4815cfd0e7a593430fc56745fc32",
+    "ingest/media.py": "88aa5496f7aa6b350619d26cf48bef5c932993ad8605a0ce7a0ce6c440710a1d",
+    "io.py": "30fd279d923da136a35bc3a598f6867106098d5e0f5c0fe9bb8f9a4bc38befa3",
+    "object_pipeline.py": "0692e72d406e049377e3a1fd4ef7a011002cb2086e0ba2f91897f6b76997042e",
+    "observations/__init__.py": "890bc6300f28bb0bf7e9544fbbae96921f18cc72463c3a8fcf9ab2982afffe27",
+    "observations/audio.py": "ecbbe2814f9746163359cb4c2d710b2418e29d015ff0c941556b13231665fee1",
+    "observations/blur.py": "1ed6cdea4c8ede396fed493b5512a84b7c2b12ce03c755625323eb8509b1a80c",
+    "observations/image_response.py": "9d11d39d9101b1b2e87b564b66d8dca294f92cbe339f5fef2fb563edc087949e",
+    "observations/motion.py": "c022c867c9594edb11493c3f81ee23ce066c119727909c6b2ebbf8c8ac65d0ba",
+    "observations/motion_review.py": "c5a20eb82ed34359a7bf1993cf2556feb81fb85c4743552996b62d448ee847d0",
+    "observations/object_change_onset.py": "7de4e9127751baf3845ad02d27161220a0215f3a22fad9aeb94ac3faa0a38588",
+    "observations/object_context.py": "852249fe8048d228dac55e8a00c8327cb147a968813094c53b7e5e7f7d8ab9b7",
+    "observations/object_exit.py": "164bbc5bb1970efab7cc30ded5523c28fa1237b3519f5667bb620dce3aade1c9",
+    "observations/object_guard_review.py": "b30bfcc70d6791e06a2f1dae8b434ee68fe67f4f68617bd6e3fb301e35222e7f",
+    "observations/object_motion.py": "9b969bcd2882a7f9391bd7c91d5e677eb3c6f01127b1a8e55332e3be152b2cfe",
+    "observations/object_onset.py": "72320625012b3e238158605c8e069e3e6cbd5369d1485997004447d92f0b8132",
+    "observations/object_reacquisition.py": "ba1cf0584bdfb058c93dc2b2c56d09e3d4b9b6b13a22a82992791a57017963a7",
+    "observations/object_recovery.py": "2d5d0b12b00d4b18bba3707dace06ebf4571d3f3604c05ad1fc7f447829ef62c",
+    "observations/object_switch.py": "15286d411cb848f2951326baa3ece5e65300fbb81a822e51bb7e023316b87ccf",
+    "observations/object_tracks.py": "b20ba85064a0bc099add1ef6e153b1acc997e9a4fc26fbebfc379680579b8ebd",
+    "observations/physical.py": "b46534e4ba30a29e74ab262ad746cdbb9a5768b11c8d1e0a6547eccda67f8d97",
+    "observations/physical_context.py": "87866cba5bb11c4f5803ac67da431499eb807f8082b984a72c49a5c9e0e33d82",
+    "observations/scan.py": "c77de29fb138f872c3509a46d31d9787e84e1aa2ae8bcc62d2f40df33749a2d8",
+    "observations/seed_tracking.py": "8b76ce33fbb71af7d8c8c0fecef6424202af518589839b1b5a03f6b07e1179c3",
+    "observations/structure.py": "76958e1e0ca78889da11994a6c41addc0d9459fa804d504e59931c762a089602",
+    "observations/texture.py": "ba485f400f349e740f0545e8b3194d55e73439dd4671a41e69a65641d46c0da6",
+    "observations/visual.py": "53d0cc3215de24bbaa088c1ed59f578d92221d7c2f9d922f70c18b903ae1ea57",
+    "physical_pipeline.py": "337a434add8077a78b3522d9e2e5d4d76dd769792a28834a6e5ff0608757e212",
+    "pipeline.py": "797763c883fa02d4d9e698c119e273a086feba38252158dfdf263d7079e89013",
+    "report/__init__.py": "109e1ea8325cc869d52d854feac719291c3f3102692e3d16dd4bca8556b7d079",
+    "report/html.py": "6a50d06e550bb38fe8b0fb4a93a416406082525efaaedd489e1aacbb0e7a31aa",
+    "schemas/__init__.py": "881d7a1ca3ab0fd251a96d21c49ea12195245fe1dde50bc5e3b3fead4fcae030",
+    "schemas/models.py": "a13ab78aad387125b92a5c93c16751cd511892019c25774b95dab53e828393fb",
+    "settings.py": "5a80769d7eb10b287c89b04958a2976885a367d4fde141fcda2e822b18d2edca",
+    "structure_pipeline.py": "2e16b12ec391029de990bbe12a2c8b30d7fa5e66c157ca09bcecfdbf9b330dc4",
+    "texture_pipeline.py": "9c00515de18fee988de4632d494a3a138654b96910eae31a0772e19919173c3e",
+    "visual_pipeline.py": "533e598a484c1981b31174328c83e6632aaedd6e14218cf55e23dfe79d8eae71"
+  },
+  "config_sha256": "de2d07a329a81b98faa8c8d276db9a7c41d3009054c1e8bec4d956df202bc1c4",
+  "generator_sha256": "f09c316135a200c36f060518fa119b8986240ab5f8f77ced2381eb137f3d44cd",
+  "renderer_sha256": "a11597ba41badaf2936c2eaf011dede25248d5001d992a7a7d9f7540805e7d80",
+  "previous_plan_sha256": "7d98fc1760ebbf802f01a29a9156fb9dae2f615dac1b5634a4e6dfea147cc9cc",
+  "samples": [
+    {
+      "id": "original-book-10",
+      "stratum": "lasot_original",
+      "kind": "visible",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "width": 1280,
+      "height": 720,
+      "api_reused": true,
+      "events": [],
+      "source_window": {
+        "start_frame": 1,
+        "end_frame": 180,
+        "assigned_fps": 30,
+        "native_fps": null
+      },
+      "label_status": "no_human_ai_defect_annotation",
+      "source_mapping": "maps/original-book-10.json",
+      "source_mapping_sha256": "3a8be9a9065fde411444c6fb884f35dacac6f22969c226467fc8dad4fc0641ec",
+      "video": "videos/original-book-10.mp4",
+      "video_sha256": "ea1fbfd4f1b9a3efa20dd62b37284221a8935edbba5a9193e758341b917b7274"
+    },
+    {
+      "id": "synthetic-book-10-steady",
+      "stratum": "controlled_synthetic",
+      "kind": "steady",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-book-10-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "book-10",
+        "source_frame_1based": 1,
+        "source_image_sha256": "e01db837e5dd64a7f10144e9480174ce9417cf0e364085353b59905e5134b565",
+        "source_gt_sha256": "e512e287b6db5791fd5ca1c736c38bae1a2d0563a9abeb7d994f375fd021ed83",
+        "crop_xyxy_px": [
+          649,
+          29,
+          1197,
+          696
+        ],
+        "sprite_size": [
+          107,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-book-10-steady.json",
+      "labels_sha256": "8c8fffe5188b2a60bb2c9484851c136499860e6858f894fca632a6ee199c038a",
+      "video": "videos/synthetic-book-10-steady.mp4",
+      "video_sha256": "49b6ec152982abc95553ab734bc344a20d9f4088a1fb3d6ec81e2b3d94e8827d"
+    },
+    {
+      "id": "synthetic-book-10-occlusion",
+      "stratum": "controlled_synthetic",
+      "kind": "occlusion",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-book-10-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "book-10",
+        "source_frame_1based": 1,
+        "source_image_sha256": "e01db837e5dd64a7f10144e9480174ce9417cf0e364085353b59905e5134b565",
+        "source_gt_sha256": "e512e287b6db5791fd5ca1c736c38bae1a2d0563a9abeb7d994f375fd021ed83",
+        "crop_xyxy_px": [
+          649,
+          29,
+          1197,
+          696
+        ],
+        "sprite_size": [
+          107,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-book-10-occlusion.json",
+      "labels_sha256": "095025ee3c5d0ed1348cbdc04f2aaafb8f6a309b66043767bb9555e1ff3f4557",
+      "video": "videos/synthetic-book-10-occlusion.mp4",
+      "video_sha256": "f1dbe83c9e87d3098c706deadbb4234d4de7a31c812eccad3bca2acd33db2eb9"
+    },
+    {
+      "id": "synthetic-book-10-exit",
+      "stratum": "controlled_synthetic",
+      "kind": "exit",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-book-10-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "book-10",
+        "source_frame_1based": 1,
+        "source_image_sha256": "e01db837e5dd64a7f10144e9480174ce9417cf0e364085353b59905e5134b565",
+        "source_gt_sha256": "e512e287b6db5791fd5ca1c736c38bae1a2d0563a9abeb7d994f375fd021ed83",
+        "crop_xyxy_px": [
+          649,
+          29,
+          1197,
+          696
+        ],
+        "sprite_size": [
+          107,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-book-10-exit.json",
+      "labels_sha256": "2e082075651310d1542e5e8aedc1097b5a1cf96436d8d8e9989745ad5afa4377",
+      "video": "videos/synthetic-book-10-exit.mp4",
+      "video_sha256": "fddcec149db0f7f3e6d72b750bbaaaff5cbbce0252fba627a8b990cb144fbc6c"
+    },
+    {
+      "id": "synthetic-book-10-cut",
+      "stratum": "controlled_synthetic",
+      "kind": "cut",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-book-10-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "book-10",
+        "source_frame_1based": 1,
+        "source_image_sha256": "e01db837e5dd64a7f10144e9480174ce9417cf0e364085353b59905e5134b565",
+        "source_gt_sha256": "e512e287b6db5791fd5ca1c736c38bae1a2d0563a9abeb7d994f375fd021ed83",
+        "crop_xyxy_px": [
+          649,
+          29,
+          1197,
+          696
+        ],
+        "sprite_size": [
+          107,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-book-10-cut.json",
+      "labels_sha256": "24f1cc37c2e765971a747d1bc8cc675395e08ace7148558c0efb2a685000b0cb",
+      "video": "videos/synthetic-book-10-cut.mp4",
+      "video_sha256": "187f16e4819a9030bb7c4afe44818f48c5e50ce3016eefdbf18f89706208c62f"
+    },
+    {
+      "id": "synthetic-book-10-camera",
+      "stratum": "controlled_synthetic",
+      "kind": "camera",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-book-10-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "book-10",
+        "source_frame_1based": 1,
+        "source_image_sha256": "e01db837e5dd64a7f10144e9480174ce9417cf0e364085353b59905e5134b565",
+        "source_gt_sha256": "e512e287b6db5791fd5ca1c736c38bae1a2d0563a9abeb7d994f375fd021ed83",
+        "crop_xyxy_px": [
+          649,
+          29,
+          1197,
+          696
+        ],
+        "sprite_size": [
+          107,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-book-10-camera.json",
+      "labels_sha256": "60b08c7c083ac59e80f925e1d95afcde94b3a790d26a7bb0cad0bffa0515732b",
+      "video": "videos/synthetic-book-10-camera.mp4",
+      "video_sha256": "b53f3734e62fcc9f31c16c852172bc62332066e3469ef5c52c7936d24259f566"
+    },
+    {
+      "id": "synthetic-book-10-disappear",
+      "stratum": "controlled_synthetic",
+      "kind": "disappear",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-book-10-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "book-10",
+        "source_frame_1based": 1,
+        "source_image_sha256": "e01db837e5dd64a7f10144e9480174ce9417cf0e364085353b59905e5134b565",
+        "source_gt_sha256": "e512e287b6db5791fd5ca1c736c38bae1a2d0563a9abeb7d994f375fd021ed83",
+        "crop_xyxy_px": [
+          649,
+          29,
+          1197,
+          696
+        ],
+        "sprite_size": [
+          107,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [
+        {
+          "id": "synthetic-book-10-disappear-event",
+          "kind": "disappear",
+          "start_sec": 3.0,
+          "end_sec": 3.033333333333333,
+          "affected_until_sec": 6.0,
+          "boxes_xywh": [
+            [
+              186,
+              115,
+              107,
+              130
+            ],
+            [
+              186,
+              115,
+              107,
+              130
+            ]
+          ],
+          "expected_codes": [
+            "OBJECT_TRACK_END"
+          ]
+        }
+      ],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-book-10-disappear.json",
+      "labels_sha256": "1e0667a2e1438ec58068083520f32475d57f2bb2ac6ecbb7c2943ac681a092ab",
+      "video": "videos/synthetic-book-10-disappear.mp4",
+      "video_sha256": "441dfa9389da8633f25fcbdc9b1f8349afc11974b568199a999d992766a20af3"
+    },
+    {
+      "id": "synthetic-book-10-position",
+      "stratum": "controlled_synthetic",
+      "kind": "position",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-book-10-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "book-10",
+        "source_frame_1based": 1,
+        "source_image_sha256": "e01db837e5dd64a7f10144e9480174ce9417cf0e364085353b59905e5134b565",
+        "source_gt_sha256": "e512e287b6db5791fd5ca1c736c38bae1a2d0563a9abeb7d994f375fd021ed83",
+        "crop_xyxy_px": [
+          649,
+          29,
+          1197,
+          696
+        ],
+        "sprite_size": [
+          107,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [
+        {
+          "id": "synthetic-book-10-position-event",
+          "kind": "position",
+          "start_sec": 3.0,
+          "end_sec": 3.033333333333333,
+          "affected_until_sec": 6.0,
+          "boxes_xywh": [
+            [
+              186,
+              115,
+              107,
+              130
+            ],
+            [
+              412,
+              115,
+              107,
+              130
+            ]
+          ],
+          "expected_codes": [
+            "OBJECT_POSITION_JUMP",
+            "OBJECT_IOU_DROP"
+          ]
+        }
+      ],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-book-10-position.json",
+      "labels_sha256": "24f1cc37c2e765971a747d1bc8cc675395e08ace7148558c0efb2a685000b0cb",
+      "video": "videos/synthetic-book-10-position.mp4",
+      "video_sha256": "ffc9f7bd56b90b8b2357cc731bb33ab22072cc5b8c118bb9b5dc5d64ddad37b7"
+    },
+    {
+      "id": "synthetic-book-10-area",
+      "stratum": "controlled_synthetic",
+      "kind": "area",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-book-10-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "book-10",
+        "source_frame_1based": 1,
+        "source_image_sha256": "e01db837e5dd64a7f10144e9480174ce9417cf0e364085353b59905e5134b565",
+        "source_gt_sha256": "e512e287b6db5791fd5ca1c736c38bae1a2d0563a9abeb7d994f375fd021ed83",
+        "crop_xyxy_px": [
+          649,
+          29,
+          1197,
+          696
+        ],
+        "sprite_size": [
+          107,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [
+        {
+          "id": "synthetic-book-10-area-event",
+          "kind": "area",
+          "start_sec": 3.0,
+          "end_sec": 3.033333333333333,
+          "affected_until_sec": 6.0,
+          "boxes_xywh": [
+            [
+              186,
+              115,
+              107,
+              130
+            ],
+            [
+              165,
+              89,
+              150,
+              182
+            ]
+          ],
+          "expected_codes": [
+            "OBJECT_AREA_JUMP"
+          ]
+        }
+      ],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-book-10-area.json",
+      "labels_sha256": "0759682cd8dce6818830c55c20b0ceebd2d8ab5785c2b584e138a4d24db9efe9",
+      "video": "videos/synthetic-book-10-area.mp4",
+      "video_sha256": "63c6c195f123fa08b0b71d7475868ea6108aa361c12defb834d5548de6aaa8ce"
+    },
+    {
+      "id": "synthetic-book-10-aspect",
+      "stratum": "controlled_synthetic",
+      "kind": "aspect",
+      "lineage": "lasot:book-10",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-book-10-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "book-10",
+        "source_frame_1based": 1,
+        "source_image_sha256": "e01db837e5dd64a7f10144e9480174ce9417cf0e364085353b59905e5134b565",
+        "source_gt_sha256": "e512e287b6db5791fd5ca1c736c38bae1a2d0563a9abeb7d994f375fd021ed83",
+        "crop_xyxy_px": [
+          649,
+          29,
+          1197,
+          696
+        ],
+        "sprite_size": [
+          107,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [
+        {
+          "id": "synthetic-book-10-aspect-event",
+          "kind": "aspect",
+          "start_sec": 3.0,
+          "end_sec": 3.033333333333333,
+          "affected_until_sec": 6.0,
+          "boxes_xywh": [
+            [
+              186,
+              115,
+              107,
+              130
+            ],
+            [
+              154,
+              140,
+              171,
+              81
+            ]
+          ],
+          "expected_codes": [
+            "OBJECT_ASPECT_JUMP"
+          ]
+        }
+      ],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-book-10-aspect.json",
+      "labels_sha256": "606f75d1e93f3d3fdba1e6245fe1a8be58b53efe40ba769f1473e9b77b16f6ec",
+      "video": "videos/synthetic-book-10-aspect.mp4",
+      "video_sha256": "8c8d61bfb0638018301dc494be039e7958e193d6b29cfe1f8dfee95f40d8c934"
+    },
+    {
+      "id": "original-person-1",
+      "stratum": "lasot_original",
+      "kind": "visible",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "width": 1280,
+      "height": 720,
+      "api_reused": true,
+      "events": [],
+      "source_window": {
+        "start_frame": 1,
+        "end_frame": 180,
+        "assigned_fps": 30,
+        "native_fps": null
+      },
+      "label_status": "no_human_ai_defect_annotation",
+      "source_mapping": "maps/original-person-1.json",
+      "source_mapping_sha256": "1b627fd67188923685d2820f941fb4ea4a3754eaed9f93c6c0824c2e67fac16b",
+      "video": "videos/original-person-1.mp4",
+      "video_sha256": "0a5c404dfb4ab888a990cbddfc7b7682735aad34990bd5e866821de95494ef4e"
+    },
+    {
+      "id": "synthetic-person-1-steady",
+      "stratum": "controlled_synthetic",
+      "kind": "steady",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-person-1-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "person-1",
+        "source_frame_1based": 1,
+        "source_image_sha256": "dd30968af8356cc87bea3af6ce691bf13809b79e20a487164ddc374ed9e41d78",
+        "source_gt_sha256": "0723fbe3142b2c71781e0ac9d569568be03178b8c62a32f0ef44fe3169e6ba26",
+        "crop_xyxy_px": [
+          456,
+          346,
+          659,
+          631
+        ],
+        "sprite_size": [
+          93,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-person-1-steady.json",
+      "labels_sha256": "5ba170b9d5154a9272ad5088d5ea390181afa83ae44a7aa2ce8f4b0da35f34ef",
+      "video": "videos/synthetic-person-1-steady.mp4",
+      "video_sha256": "32d0e079e5c9621db197d9d20a8c556f4460b5c18ceced2e54e8730a480b4a0a"
+    },
+    {
+      "id": "synthetic-person-1-occlusion",
+      "stratum": "controlled_synthetic",
+      "kind": "occlusion",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-person-1-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "person-1",
+        "source_frame_1based": 1,
+        "source_image_sha256": "dd30968af8356cc87bea3af6ce691bf13809b79e20a487164ddc374ed9e41d78",
+        "source_gt_sha256": "0723fbe3142b2c71781e0ac9d569568be03178b8c62a32f0ef44fe3169e6ba26",
+        "crop_xyxy_px": [
+          456,
+          346,
+          659,
+          631
+        ],
+        "sprite_size": [
+          93,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-person-1-occlusion.json",
+      "labels_sha256": "485c5290d8117c24f0c8b3f9ad131f8bc52624347bdde1e2f62c93c68f0660cd",
+      "video": "videos/synthetic-person-1-occlusion.mp4",
+      "video_sha256": "4b8ccf22455fc604d9423009c913f3043a53953bea2be5db40979f5e8804f650"
+    },
+    {
+      "id": "synthetic-person-1-exit",
+      "stratum": "controlled_synthetic",
+      "kind": "exit",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-person-1-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "person-1",
+        "source_frame_1based": 1,
+        "source_image_sha256": "dd30968af8356cc87bea3af6ce691bf13809b79e20a487164ddc374ed9e41d78",
+        "source_gt_sha256": "0723fbe3142b2c71781e0ac9d569568be03178b8c62a32f0ef44fe3169e6ba26",
+        "crop_xyxy_px": [
+          456,
+          346,
+          659,
+          631
+        ],
+        "sprite_size": [
+          93,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-person-1-exit.json",
+      "labels_sha256": "5c35f9a77999bb501a950537358c8f0a74c6cc8f1768bdcbd8144d78232881ea",
+      "video": "videos/synthetic-person-1-exit.mp4",
+      "video_sha256": "b725194c96229efd55c3ca542f7616daa98e311a0533671593b081739485beed"
+    },
+    {
+      "id": "synthetic-person-1-cut",
+      "stratum": "controlled_synthetic",
+      "kind": "cut",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-person-1-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "person-1",
+        "source_frame_1based": 1,
+        "source_image_sha256": "dd30968af8356cc87bea3af6ce691bf13809b79e20a487164ddc374ed9e41d78",
+        "source_gt_sha256": "0723fbe3142b2c71781e0ac9d569568be03178b8c62a32f0ef44fe3169e6ba26",
+        "crop_xyxy_px": [
+          456,
+          346,
+          659,
+          631
+        ],
+        "sprite_size": [
+          93,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-person-1-cut.json",
+      "labels_sha256": "899cc7b333ea6d32f0448ba4c4a24216f2a232c3c83b7fd253707aecc7e029de",
+      "video": "videos/synthetic-person-1-cut.mp4",
+      "video_sha256": "a7e10040983fa2b92bbb38b14daf300fcd35db520619e7da46fcb1312c07be54"
+    },
+    {
+      "id": "synthetic-person-1-camera",
+      "stratum": "controlled_synthetic",
+      "kind": "camera",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-person-1-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "person-1",
+        "source_frame_1based": 1,
+        "source_image_sha256": "dd30968af8356cc87bea3af6ce691bf13809b79e20a487164ddc374ed9e41d78",
+        "source_gt_sha256": "0723fbe3142b2c71781e0ac9d569568be03178b8c62a32f0ef44fe3169e6ba26",
+        "crop_xyxy_px": [
+          456,
+          346,
+          659,
+          631
+        ],
+        "sprite_size": [
+          93,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-person-1-camera.json",
+      "labels_sha256": "446f44a6c40a7330a33e235ffa4a450b16347b366a12cb28b1cc97838a77a89a",
+      "video": "videos/synthetic-person-1-camera.mp4",
+      "video_sha256": "22246b4a9a6e39784cd936fc758f837d26d3ebefd9c96bee391fcfcf71174400"
+    },
+    {
+      "id": "synthetic-person-1-disappear",
+      "stratum": "controlled_synthetic",
+      "kind": "disappear",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-person-1-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "person-1",
+        "source_frame_1based": 1,
+        "source_image_sha256": "dd30968af8356cc87bea3af6ce691bf13809b79e20a487164ddc374ed9e41d78",
+        "source_gt_sha256": "0723fbe3142b2c71781e0ac9d569568be03178b8c62a32f0ef44fe3169e6ba26",
+        "crop_xyxy_px": [
+          456,
+          346,
+          659,
+          631
+        ],
+        "sprite_size": [
+          93,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [
+        {
+          "id": "synthetic-person-1-disappear-event",
+          "kind": "disappear",
+          "start_sec": 3.0,
+          "end_sec": 3.033333333333333,
+          "affected_until_sec": 6.0,
+          "boxes_xywh": [
+            [
+              194,
+              115,
+              93,
+              130
+            ],
+            [
+              194,
+              115,
+              93,
+              130
+            ]
+          ],
+          "expected_codes": [
+            "OBJECT_TRACK_END"
+          ]
+        }
+      ],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-person-1-disappear.json",
+      "labels_sha256": "96f620a302297c63426eb1ac9e979e5efa396ce1d13bb480fa121b1012d50ce4",
+      "video": "videos/synthetic-person-1-disappear.mp4",
+      "video_sha256": "03b0f214f39155bd1e1a1b3cedcd82495e6d6131fca13d8790634ffa6eaca920"
+    },
+    {
+      "id": "synthetic-person-1-position",
+      "stratum": "controlled_synthetic",
+      "kind": "position",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-person-1-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "person-1",
+        "source_frame_1based": 1,
+        "source_image_sha256": "dd30968af8356cc87bea3af6ce691bf13809b79e20a487164ddc374ed9e41d78",
+        "source_gt_sha256": "0723fbe3142b2c71781e0ac9d569568be03178b8c62a32f0ef44fe3169e6ba26",
+        "crop_xyxy_px": [
+          456,
+          346,
+          659,
+          631
+        ],
+        "sprite_size": [
+          93,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [
+        {
+          "id": "synthetic-person-1-position-event",
+          "kind": "position",
+          "start_sec": 3.0,
+          "end_sec": 3.033333333333333,
+          "affected_until_sec": 6.0,
+          "boxes_xywh": [
+            [
+              194,
+              115,
+              93,
+              130
+            ],
+            [
+              418,
+              115,
+              93,
+              130
+            ]
+          ],
+          "expected_codes": [
+            "OBJECT_POSITION_JUMP",
+            "OBJECT_IOU_DROP"
+          ]
+        }
+      ],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-person-1-position.json",
+      "labels_sha256": "899cc7b333ea6d32f0448ba4c4a24216f2a232c3c83b7fd253707aecc7e029de",
+      "video": "videos/synthetic-person-1-position.mp4",
+      "video_sha256": "af0380aba53de619e77997d986adee09b50914f6f378e508f01db45dd479544f"
+    },
+    {
+      "id": "synthetic-person-1-area",
+      "stratum": "controlled_synthetic",
+      "kind": "area",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-person-1-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "person-1",
+        "source_frame_1based": 1,
+        "source_image_sha256": "dd30968af8356cc87bea3af6ce691bf13809b79e20a487164ddc374ed9e41d78",
+        "source_gt_sha256": "0723fbe3142b2c71781e0ac9d569568be03178b8c62a32f0ef44fe3169e6ba26",
+        "crop_xyxy_px": [
+          456,
+          346,
+          659,
+          631
+        ],
+        "sprite_size": [
+          93,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [
+        {
+          "id": "synthetic-person-1-area-event",
+          "kind": "area",
+          "start_sec": 3.0,
+          "end_sec": 3.033333333333333,
+          "affected_until_sec": 6.0,
+          "boxes_xywh": [
+            [
+              194,
+              115,
+              93,
+              130
+            ],
+            [
+              175,
+              89,
+              130,
+              182
+            ]
+          ],
+          "expected_codes": [
+            "OBJECT_AREA_JUMP"
+          ]
+        }
+      ],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-person-1-area.json",
+      "labels_sha256": "24e3a7054cdd2969dfb3ca65a9a6b8a4dc95753f44edca50c2bd14e9ed47d065",
+      "video": "videos/synthetic-person-1-area.mp4",
+      "video_sha256": "9649dfdf6bc8f82dda25ea0f1222d43ecfc6956a13805309a946028d56d8f27b"
+    },
+    {
+      "id": "synthetic-person-1-aspect",
+      "stratum": "controlled_synthetic",
+      "kind": "aspect",
+      "lineage": "lasot:person-1",
+      "duration_sec": 6.0,
+      "pair_id": "synthetic-person-1-steady",
+      "width": 640,
+      "height": 360,
+      "assigned_fps": 30,
+      "frame_count": 180,
+      "provenance": {
+        "source_sequence": "person-1",
+        "source_frame_1based": 1,
+        "source_image_sha256": "dd30968af8356cc87bea3af6ce691bf13809b79e20a487164ddc374ed9e41d78",
+        "source_gt_sha256": "0723fbe3142b2c71781e0ac9d569568be03178b8c62a32f0ef44fe3169e6ba26",
+        "crop_xyxy_px": [
+          456,
+          346,
+          659,
+          631
+        ],
+        "sprite_size": [
+          93,
+          130
+        ],
+        "method": "rectangular LaSOT crop; same renderer as old comparison",
+        "limitations": "crop includes background; not segmented, not an actual AI defect"
+      },
+      "api_reused": true,
+      "events": [
+        {
+          "id": "synthetic-person-1-aspect-event",
+          "kind": "aspect",
+          "start_sec": 3.0,
+          "end_sec": 3.033333333333333,
+          "affected_until_sec": 6.0,
+          "boxes_xywh": [
+            [
+              194,
+              115,
+              93,
+              130
+            ],
+            [
+              166,
+              140,
+              149,
+              81
+            ]
+          ],
+          "expected_codes": [
+            "OBJECT_ASPECT_JUMP"
+          ]
+        }
+      ],
+      "label_status": "construction_known_transition",
+      "labels": "labels/synthetic-person-1-aspect.json",
+      "labels_sha256": "7764d5f71fe241373a2e27474056e8394a408461691d6039b511cce90006dee8",
+      "video": "videos/synthetic-person-1-aspect.mp4",
+      "video_sha256": "59889a9b32c93d876ba31c4da8f9f9dd9d54bce1ec2b80770289f29321162b56"
+    }
+  ],
+  "fresh_evaluation": {
+    "version": "fresh-lineages-v2",
+    "sequences": [
+      "book-10",
+      "person-1"
+    ],
+    "excluded_previous_lineages": [
+      "lasot:book-3",
+      "lasot:bottle-1",
+      "lasot:bottle-12",
+      "lasot:cup-1",
+      "lasot:hand-2"
+    ],
+    "detector_frozen": true,
+    "tuning_after_results": false,
+    "scope": "fresh-lineage development check, not a quality gate",
+    "max_vi_submissions": 20,
+    "max_seed_submissions": 20,
+    "video_sec": 120,
+    "cut_control": "included for both lineages",
+    "previous_plans": [
+      {
+        "path": "work/object-comparison-2026-11-18/plan.json",
+        "sha256": "3dc43447d7e111730ec96e3667688ee7fad9905ca7a57ce43b5633b994b0329d"
+      },
+      {
+        "path": "work/object-context-refinement-2026-11-23/benchmarks/reports/object_context_refinement_2026-11-23/plan.json",
+        "sha256": "6987315ffbce518946034154b5e5beec90f706002b30dc7776646a84d12361ca"
+      },
+      {
+        "path": "work/object-context-refinement-2026-11-23/benchmarks/reports/object_seed_refinement_2026-11-23/plan.json",
+        "sha256": "0f078c6fe699ca52da529954ebf14287f7d6f24127084c5a2212a931aea810bc"
+      },
+      {
+        "path": "work/object-context-refinement-2026-11-23/plan.json",
+        "sha256": "6987315ffbce518946034154b5e5beec90f706002b30dc7776646a84d12361ca"
+      },
+      {
+        "path": "work/object-fresh-lineages-2026-11-25/object_fresh_lineages_2026-11-25/plan.json",
+        "sha256": "1d2912dfe2cf01e0257bd343e965d946d42f3df008a9378392e92d0bf79ef9ca"
+      },
+      {
+        "path": "work/object-fresh-lineages-2026-11-25/object_type_refinement_2026-11-25/plan.json",
+        "sha256": "b5b60082c8b704cf2618710404d945b78afdf7f9c78ac6b34b955e6cd0825b29"
+      },
+      {
+        "path": "work/object-fresh-lineages-2026-11-25/plan.json",
+        "sha256": "1d2912dfe2cf01e0257bd343e965d946d42f3df008a9378392e92d0bf79ef9ca"
+      },
+      {
+        "path": "work/object-guard-refinement-2026-11-25/object_guard_refinement_2026-11-25/plan.json",
+        "sha256": "6345729164695712c364f38201b5aa1d5c3ca63358c54d3aecd24d8bbaf3ec2c"
+      },
+      {
+        "path": "work/object-guard-refinement-2026-11-25/plan.json",
+        "sha256": "6345729164695712c364f38201b5aa1d5c3ca63358c54d3aecd24d8bbaf3ec2c"
+      },
+      {
+        "path": "work/object-guard-regression-2026-11-25/plan.json",
+        "sha256": "fafa1a226131b63d34aed35089c44f051e76e67f1f28c7703a1ee2dec92ca349"
+      },
+      {
+        "path": "work/object-motion-refinement-2026-11-25/object_motion_refinement_2026-11-25/plan.json",
+        "sha256": "ba8a2b97cb1078654a0aa1ad5a7b722453f70a5ea9bc01692a1a0d7a51465c60"
+      },
+      {
+        "path": "work/object-motion-refinement-2026-11-25/plan.json",
+        "sha256": "ba8a2b97cb1078654a0aa1ad5a7b722453f70a5ea9bc01692a1a0d7a51465c60"
+      },
+      {
+        "path": "work/object-motion-regression-2026-11-25/plan.json",
+        "sha256": "48e42be791a09fccd0d6ada37a8771d15f92f769d3a9aac9885d5c86f6d4c825"
+      },
+      {
+        "path": "work/object-onset-refinement-2026-11-25/object_onset_refinement_2026-11-25/plan.json",
+        "sha256": "f1aae997e042f6511184f656bb3b0180db5a77d73f1b6a0c8b921274934101f6"
+      },
+      {
+        "path": "work/object-onset-refinement-2026-11-25/plan.json",
+        "sha256": "f1aae997e042f6511184f656bb3b0180db5a77d73f1b6a0c8b921274934101f6"
+      },
+      {
+        "path": "work/object-onset-regression-2026-11-25/plan.json",
+        "sha256": "230b34ed1cba981f2cc6665a8ab77949f209416dabdde5ce5357a53e7b3d3f2a"
+      },
+      {
+        "path": "work/object-recovery-refinement-2026-11-23/benchmarks/reports/object_context_refinement_2026-11-23/plan.json",
+        "sha256": "6987315ffbce518946034154b5e5beec90f706002b30dc7776646a84d12361ca"
+      },
+      {
+        "path": "work/object-recovery-refinement-2026-11-23/benchmarks/reports/object_recovery_refinement_2026-11-23/plan.json",
+        "sha256": "fbf3d9830a080a3bc054e3f14b64521957fa708f70aa96525600f7054fd6a755"
+      },
+      {
+        "path": "work/object-recovery-refinement-2026-11-23/benchmarks/reports/object_seed_refinement_2026-11-23/plan.json",
+        "sha256": "0f078c6fe699ca52da529954ebf14287f7d6f24127084c5a2212a931aea810bc"
+      },
+      {
+        "path": "work/object-recovery-refinement-2026-11-23/plan.json",
+        "sha256": "fbf3d9830a080a3bc054e3f14b64521957fa708f70aa96525600f7054fd6a755"
+      },
+      {
+        "path": "work/object-seed-refinement-2026-11-23/plan.json",
+        "sha256": "65041be19f6aeafb1c55cb2a5e99bff015e4a5eee2353f1e98360c8591ef5633"
+      },
+      {
+        "path": "work/object-seed-refinement-2026-11-23-r2/plan.json",
+        "sha256": "0f078c6fe699ca52da529954ebf14287f7d6f24127084c5a2212a931aea810bc"
+      },
+      {
+        "path": "work/object-switch-refinement-2026-11-25/object_switch_refinement_2026-11-25/plan.json",
+        "sha256": "7d98fc1760ebbf802f01a29a9156fb9dae2f615dac1b5634a4e6dfea147cc9cc"
+      },
+      {
+        "path": "work/object-switch-refinement-2026-11-25/plan.json",
+        "sha256": "7d98fc1760ebbf802f01a29a9156fb9dae2f615dac1b5634a4e6dfea147cc9cc"
+      },
+      {
+        "path": "work/object-switch-regression-2026-11-25/plan.json",
+        "sha256": "a292301fd6df3b45ad3c1e3199a12178e120b75d37f5cfda2fdb12c0b5279252"
+      },
+      {
+        "path": "work/object-type-refinement-2026-11-25/benchmarks/reports/object_context_refinement_2026-11-23/plan.json",
+        "sha256": "6987315ffbce518946034154b5e5beec90f706002b30dc7776646a84d12361ca"
+      },
+      {
+        "path": "work/object-type-refinement-2026-11-25/benchmarks/reports/object_recovery_refinement_2026-11-23/plan.json",
+        "sha256": "fbf3d9830a080a3bc054e3f14b64521957fa708f70aa96525600f7054fd6a755"
+      },
+      {
+        "path": "work/object-type-refinement-2026-11-25/benchmarks/reports/object_seed_refinement_2026-11-23/plan.json",
+        "sha256": "0f078c6fe699ca52da529954ebf14287f7d6f24127084c5a2212a931aea810bc"
+      },
+      {
+        "path": "work/object-type-refinement-2026-11-25/benchmarks/reports/object_type_refinement_2026-11-25/plan.json",
+        "sha256": "b5b60082c8b704cf2618710404d945b78afdf7f9c78ac6b34b955e6cd0825b29"
+      },
+      {
+        "path": "work/object-type-refinement-2026-11-25/plan.json",
+        "sha256": "b5b60082c8b704cf2618710404d945b78afdf7f9c78ac6b34b955e6cd0825b29"
+      }
+    ],
+    "source_frame_overlap": 0,
+    "prior_source_frame_hashes_checked": 360
+  },
+  "runner_sha256": "4bf242d97cc2e0e04eb4e3d7d9432276ece8eb3ac78d46df7a0012d06580f8b5",
+  "parent_comparison_sha256": "3e2809e4dac6a3fb410027e25652927489bb5bc4b8fe5d1e87da2dcc46234f58",
+  "sequential_stage": "stage3-r2"
+}

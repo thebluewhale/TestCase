@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>원본 컵 오탐 분석 — 2026-11-25</title>
+<style>body{font-family:system-ui,sans-serif;color:#1e293b;background:#f8fafc;max-width:1100px;margin:32px auto;padding:0 20px;line-height:1.7}h1{font-size:26px}h2{font-size:20px;margin-top:32px}table{border-collapse:collapse;width:100%;background:white}td,th{border:1px solid #cbd5e1;padding:10px;text-align:left}img,video{width:100%;height:auto;border:1px solid #cbd5e1}figure{margin:24px 0}figcaption{color:#475569}a{color:#1d4ed8}.note{padding:16px;background:#e2e8f0}code{overflow-wrap:anywhere}</style>
+<h1>original-cup-1.mp4의 남은 오탐 분석</h1>
+<p><strong>실제 컵이 급변한 것이 아니라, 추적기가 아래쪽 컵에서 위쪽 포장 상자의 컵 그림으로 대상을 바꿔 연결한 것이 주원인입니다.</strong> 사용자가 정상으로 확인한 영상이며, 5.00–5.10초 원본 프레임과 API 관측을 대조했습니다.</p>
+<p class="note">분석 기준: 0.20.0 저장 결과. 검출 코드·설정·라벨·기존 평가 수치는 변경하지 않았습니다. 신규 API 호출 0회. 이 분석에서 발견한 외형 대응 점수는 탐색적 진단이며 정상 확률이 아닙니다.</p>
+<video controls preload="metadata" poster="frame-150.png" src="original-cup-1.mp4#t=4.8,5.4"></video>
+<h2>1. 실제 영상과 추적 기록</h2>
+<table><thead><tr><th>시각</th><th>영상에서 보이는 것</th><th>같은 추적 ID가 가리킨 것</th></tr></thead><tbody>
+<tr><td>5.00초</td><td>아래쪽 검은 컵과 위쪽 포장 상자가 함께 있음</td><td>아래 검은 컵. 박스 약 218×256픽셀</td></tr>
+<tr><td>5.033–5.067초</td><td>두 대상이 계속 보임. 화면이 흔들리며 위로 움직임</td><td>API 중간 관측 없음. 원본 영상은 30fps로 존재</td></tr>
+<tr><td>5.10초</td><td>검은 컵은 계속 아래쪽에 있음</td><td>위 포장 상자의 컵 그림. 박스 약 103×142픽셀</td></tr></tbody></table>
+<p>동일한 <code>annotation-0-track-32</code>의 첫 번째·두 번째 관측입니다. API 설명은 <code>packaged goods</code>, 트랙 신뢰도는 약 0.598입니다. 현재 최소 신뢰도 0.5와 전체 관측 수 3개 조건은 통과하지만, 급변 이전에 같은 대상을 안정적으로 추적했는지는 별도로 요구하지 않습니다.</p>
+<figure><a href="original-cup-sequence.jpg"><img src="original-cup-sequence.jpg" alt="4.8–5.4초 연속 원본 프레임과 API 관측 박스"></a><figcaption>빨간 박스는 해당 시각의 실제 API 관측입니다. 중간 프레임의 박스를 보간해 만들지 않았습니다. 클릭하면 크게 볼 수 있습니다.</figcaption></figure>
+<h2>2. 왜 오탐이 유지됐는가</h2>
+<table><thead><tr><th>단계</th><th>확인 결과</th></tr></thead><tbody>
+<tr><td>박스 급변 규칙</td><td>면적 73.8% 감소, 중심 속도 8.80 대각선/초, 전후 IoU 0. 동일 물체라는 전제로 크기·위치 급변 후보 생성</td></tr>
+<tr><td>카메라 움직임 확인</td><td>배경 차이는 정합 전 51.05 → 후 27.63. 개선은 있었지만 허용값 10보다 커 카메라 움직임 보류 조건 미충족</td></tr>
+<tr><td>중간 프레임 확인</td><td>전체 변화는 3단계에 분산됨(최대 단계 비중 42.3%). 그러나 112개 타일 중 4개가 국소 급변 조건을 충족해 후보 유지</td></tr>
+<tr><td>4개 타일의 위치</td><td>모두 후보 영역 맨 아래, 컵 바닥·밝은 진열대 경계. 원본 약 y=650–666의 얇은 띠. 정상 화면 이동에 따른 명암 경계 통과와 부합</td></tr>
+<tr><td>이전 개선의 적용 범위</td><td>0.20.0의 연속 이동 보류는 추적 종료 후보용. 이번 후보는 추적 중 박스 변화이므로 적용 대상 아님</td></tr></tbody></table>
+<p>카메라 정합은 축소 영상에서 제한된 배율·평행이동만 탐색합니다. 이 구간의 흔들림·회전·흐림 등을 충분히 설명하지 못한 것으로 보입니다. 정합 오차가 크다는 사실만으로 카메라 움직임이 없다고 해석할 수 없습니다.</p>
+<h2>3. 두 대상이 각각 유지된다는 근거</h2>
+<figure><a href="correspondence-and-tiles.jpg"><img src="correspondence-and-tiles.jpg" alt="실제 컵의 전방 대응과 포장 상자의 과거 대응"></a><figcaption>빨강: API 박스, 초록: 고정 크기 외형 검색 결과, 노랑: 후보를 유지시킨 4개 급변 타일. 아래에는 외형 검색에 사용한 크롭과 대응 크롭을 나란히 표시했습니다.</figcaption></figure>
+<p>5.00초 컵을 5.10초에서 찾으면 위쪽 상자가 아니라 아래쪽 컵에 대응합니다(상관 점수 약 0.948). 반대로 5.10초 상자를 5.00초에서 찾으면 이미 위쪽에 존재합니다(약 0.944). 컵의 4개 프레임 대응 점수는 모두 0.943 이상입니다.</p>
+<p><strong>보완안의 미해결점:</strong> 상자 쪽은 5.033초에서 0.933으로, 기존 강한 대응 기준 0.94보다 낮습니다. 이 결과만으로 “모든 프레임에서 엄격한 검증 통과”라고 할 수 없습니다. 인접 프레임 대응·역방향 복귀·카메라 정합 등 추가 근거를 검증해야 합니다.</p>
+<h2>4. 권장 보완 순서</h2>
+<ol>
+<li><strong>추적 대상 변경 검증:</strong> 이전 대상이 이후에도 연속해서 남고, 새로 연결된 대상도 이전부터 별도로 존재하는지 원본 프레임에서 확인합니다. 대응의 고유성·역방향 확인·두 대상의 공간 분리를 요구합니다.</li>
+<li><strong>급변 근거를 대상에 연결:</strong> 진열대처럼 대상 밖의 경계 변화가 후보를 유지시키는 경우를 구분합니다. 단순히 가장자리 타일을 모두 무시하지 않고 실제 대상 위치와 대응시킵니다.</li>
+<li><strong>반례 검증 후 선택적으로 보류:</strong> 첫 관측 직후의 진짜 순간 이동·소실·크기 변화, 같은 컵이 여러 개 있는 경우, 카메라 움직임과 결함이 동시에 있는 경우를 추가합니다. 근거가 부족하면 후보나 판단 불가 상태를 보존합니다.</li>
+</ol>
+<p>신뢰도 임계값을 올리거나 “첫 두 관측의 급변은 무시”하는 방식은 권장하지 않습니다. 현재 39개 영상의 표시 후보 중 첫 두 관측 급변은 원본 컵과 원본 책의 정상 사례뿐이고, 합성 결함 16개에는 그 조건의 양성이 없습니다. 따라서 이런 간단한 규칙은 기존 수치를 좋아 보이게 해도 시작 직후 실제 결함 누락을 검증할 수 없습니다.</p>
+<p>구현 후에는 컵 오탐 감소뿐 아니라 컵·손 결함 8/8, 책·병 결함 8/8, 기존 정상 오탐과 판단 근거 부족을 함께 재평가해야 합니다. 현재 단계는 원인 분석 완료이며 보완 기능은 아직 구현하지 않았습니다.</p>
+<p><a href="analysis.json">수치·원시 이벤트·39개 후보 대조 JSON</a> · <a href="../motion-refinement-2026-11-25/index.html">기존 최신 비교 리포트</a></p>
+</html>
