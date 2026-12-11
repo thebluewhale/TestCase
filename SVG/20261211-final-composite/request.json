@@ -1,0 +1,41 @@
+{
+  "model": "gemini-nano-banana-3",
+  "location": "global",
+  "config": {
+    "http_options": {
+      "timeout": 600000,
+      "retry_options": {
+        "attempts": 1
+      }
+    },
+    "response_modalities": [
+      "TEXT",
+      "IMAGE"
+    ],
+    "image_config": {
+      "image_size": "2K"
+    }
+  },
+  "image_role": "ORIGINAL_IMAGE",
+  "source_sha256": "0cc09eaf4f2fa3746a8b3bbf7fae0283d2235400ff4fd2d1dab98310e64a4897",
+  "prompt_file": "request-prompt.en.txt",
+  "edit_spec": {
+    "edits": [
+      {
+        "target": "The leftmost object bearing the text 레몬에이드",
+        "operation": "replace_text",
+        "original_text": "스파클링",
+        "replacement_text": "쿨링스파"
+      },
+      {
+        "target": "The same leftmost object",
+        "operation": "replace_text",
+        "original_text": "레몬에이드",
+        "replacement_text": "LEMON"
+      }
+    ]
+  },
+  "image_count": 1,
+  "generation_calls": 1,
+  "started_at": "2026-12-11T06:04:30.205413+00:00"
+}

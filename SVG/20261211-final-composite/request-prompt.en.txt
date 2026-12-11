@@ -1,0 +1,32 @@
+Apply the supplied EDIT_SPEC to the ORIGINAL_IMAGE and return one finished, photorealistically or stylistically consistent composite image.
+
+The ORIGINAL_IMAGE is the authoritative reference for composition, object identity, visible geometry, materials, typography, and lighting. Infer the local surface shape and orientation directly from the image; do not assume a particular surface category or invent a different surface.
+
+For each requested text replacement:
+- Locate the exact original text on the specified target. When the same text occurs elsewhere, change only the specified occurrence.
+- Replace it with the exact Unicode replacement string, preserving capitalization, spelling, and language. Do not translate, paraphrase, repeat, or add wording.
+- Treat the new text as part of the original surface and design. Match that surface's perspective, curvature or folds, local distortion, texture, material response, occlusion, and existing illumination. Let the image determine the appropriate geometry; preserve an undistorted appearance where the original surface is flat.
+- Preserve the original typographic character, weight, color, alignment, visual hierarchy, and intended placement. Adapt spacing or size only as needed to fit the replacement naturally into the existing text area without overlap or clipping. Do not force a short replacement to stretch across the entire original word's width.
+- Remove the replaced lettering cleanly, preserving the underlying material. Integrate the new lettering with the original surface detail rather than placing a flat screen-space text overlay over the image.
+
+Preserve all unrequested text, logos, illustrations, objects, colors, textures, background, framing, and lighting as closely as possible. Do not redesign the scene, change the camera, crop or expand the canvas, add graphic borders, or include annotations. Keep the original aspect ratio. Only the requested edits and their immediate surface integration should change.
+
+Return the final composite image. The EDIT_SPEC supplies the variable targets and replacement content; these instructions apply unchanged to other images and surface types.
+
+EDIT_SPEC:
+{
+  "edits": [
+    {
+      "target": "The leftmost object bearing the text 레몬에이드",
+      "operation": "replace_text",
+      "original_text": "스파클링",
+      "replacement_text": "쿨링스파"
+    },
+    {
+      "target": "The same leftmost object",
+      "operation": "replace_text",
+      "original_text": "레몬에이드",
+      "replacement_text": "LEMON"
+    }
+  ]
+}
