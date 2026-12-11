@@ -1,0 +1,33 @@
+{
+  "source_job": "1347403e-4234-4820-ba8f-e65d7cc0e003",
+  "model": "gemini-nano-banana-3",
+  "location": "global",
+  "config": {
+    "http_options": {
+      "timeout": 600000,
+      "extra_body": {
+        "generationConfig": {
+          "imageConfig": {
+            "task": "SVG_LAYERING"
+          }
+        }
+      }
+    },
+    "max_output_tokens": 65536,
+    "response_modalities": [
+      "TEXT",
+      "IMAGE"
+    ],
+    "thinking_config": {
+      "include_thoughts": false,
+      "thinking_level": "HIGH"
+    },
+    "image_config": {
+      "image_size": "2K"
+    }
+  },
+  "prompt": "Convert this image into a self-contained editable layered SVG. Preserve the original composition, aspect ratio and appearance. Return one opaque inpainted background group with id='background' with all foreground objects and text removed, separate movable foreground object groups with descriptive IDs, and live editable SVG text elements for every visible word. Keep the exact original wording and language, positions, font styles and colors. Do not outline text or bake it into raster plates. Use separate text elements for independent captions, and tspans for lines of the same caption. Embed raster plates as PNG data URIs. Use inline presentation attributes for appearance. Return the editable SVG together with the composite PNG preview.",
+  "started_at": "2026-12-11T05:36:55.445411+00:00",
+  "generation_calls": 1,
+  "retry_attempts": 1
+}

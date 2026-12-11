@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" viewBox="0.0 0.0 1152.0 890.0" width="1152" height="890" preserveAspectRatio="xMidYMid meet">
+  <ns0:defs>
+    <ns0:linearGradient id="grad-floor-fade" x1="0" y1="785" x2="0" y2="867" gradientUnits="userSpaceOnUse">
+      <ns0:stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <ns0:stop offset="55%" stop-color="#ffffff" stop-opacity="0.32" />
+      <ns0:stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </ns0:linearGradient>
+    <ns0:mask id="mask-floor-fade" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <ns0:rect x="0" y="781" width="1152" height="109" fill="url(#grad-floor-fade)" />
+    </ns0:mask>
+    <ns0:filter id="alpha-to-white" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <ns0:feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 10 -1" />
+    </ns0:filter>
+    <ns0:mask id="mask-bottle-lemon" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <ns0:g filter="url(#alpha-to-white)">
+        <ns0:image href="[embedded data 7170038 chars; sha256=118e24cf8a9e848fff4eb281b9520a06ffede99f22714a8cde027175ddc6954a]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+      </ns0:g>
+    </ns0:mask>
+    <ns0:mask id="mask-bottle-cherry" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <ns0:g filter="url(#alpha-to-white)">
+        <ns0:image href="[embedded data 6199970 chars; sha256=cc77f7919e1e1e6bcd4a77b2570c03418af632fe8e4a470a32c60d431df272b9]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+      </ns0:g>
+    </ns0:mask>
+    <ns0:mask id="mask-bottle-muscat" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <ns0:g filter="url(#alpha-to-white)">
+        <ns0:image href="[embedded data 6113382 chars; sha256=614baab47af244406630fb3e9568d66f968ff652491c3392dc2c73fcf57280cd]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+      </ns0:g>
+    </ns0:mask>
+    <ns0:filter id="reflection-soft" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <ns0:feGaussianBlur stdDeviation="2.5 5.5" />
+    </ns0:filter>
+    <ns0:filter id="warp-bottle-lemon" filterUnits="userSpaceOnUse" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <ns0:feImage href="[embedded data 7170038 chars; sha256=118e24cf8a9e848fff4eb281b9520a06ffede99f22714a8cde027175ddc6954a]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" result="cutout" />
+      <ns0:feColorMatrix in="cutout" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" result="objAlpha" />
+      <ns0:feImage href="[embedded data 1007527 chars; sha256=d7707ba154e74c3ed5b77980b8b7ba022926002e21fc131192e06827faf82cb4]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" result="rawNorm" />
+      <ns0:feComposite in="rawNorm" in2="objAlpha" operator="in" result="maskedNorm" />
+      <ns0:feFlood flood-color="#8080ff" flood-opacity="1" result="neutral" />
+      <ns0:feComposite in="maskedNorm" in2="neutral" operator="over" result="normFull" />
+      <ns0:feGaussianBlur in="normFull" stdDeviation="2.8" result="smoothNorm" />
+      <ns0:feComponentTransfer in="smoothNorm" result="dispMap">
+        <ns0:feFuncR type="linear" slope="-0.65" intercept="0.825" />
+        <ns0:feFuncG type="linear" slope="0.55" intercept="0.225" />
+        <ns0:feFuncA type="discrete" tableValues="1 1" />
+      </ns0:feComponentTransfer>
+      <ns0:feDisplacementMap in="SourceGraphic" in2="dispMap" scale="14" xChannelSelector="R" yChannelSelector="G" result="warped" />
+      <ns0:feGaussianBlur in="warped" stdDeviation="0.4" result="sdf" />
+      <ns0:feComponentTransfer in="sdf" result="crispAlpha">
+        <ns0:feFuncA type="linear" slope="3.0" intercept="-0.85" />
+      </ns0:feComponentTransfer>
+      <ns0:feComposite in="warped" in2="crispAlpha" operator="in" result="warpedInk" />
+      <ns0:feColorMatrix in="smoothNorm" type="matrix" values="0.04 0.05 0.10 0 0.84  0.04 0.05 0.10 0 0.84  0.04 0.05 0.10 0 0.85  0 0 0 0 1" result="shadeLight" />
+      <ns0:feBlend in="warpedInk" in2="shadeLight" mode="multiply" result="shaded" />
+      <ns0:feComposite in="shaded" in2="warpedInk" operator="in" />
+    </ns0:filter>
+    <ns0:filter id="warp-bottle-cherry" filterUnits="userSpaceOnUse" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <ns0:feImage href="[embedded data 6199970 chars; sha256=cc77f7919e1e1e6bcd4a77b2570c03418af632fe8e4a470a32c60d431df272b9]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" result="cutout" />
+      <ns0:feColorMatrix in="cutout" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" result="objAlpha" />
+      <ns0:feImage href="[embedded data 1007527 chars; sha256=d7707ba154e74c3ed5b77980b8b7ba022926002e21fc131192e06827faf82cb4]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" result="rawNorm" />
+      <ns0:feComposite in="rawNorm" in2="objAlpha" operator="in" result="maskedNorm" />
+      <ns0:feFlood flood-color="#8080ff" flood-opacity="1" result="neutral" />
+      <ns0:feComposite in="maskedNorm" in2="neutral" operator="over" result="normFull" />
+      <ns0:feGaussianBlur in="normFull" stdDeviation="2.8" result="smoothNorm" />
+      <ns0:feComponentTransfer in="smoothNorm" result="dispMap">
+        <ns0:feFuncR type="linear" slope="-0.65" intercept="0.825" />
+        <ns0:feFuncG type="linear" slope="0.55" intercept="0.225" />
+        <ns0:feFuncA type="discrete" tableValues="1 1" />
+      </ns0:feComponentTransfer>
+      <ns0:feDisplacementMap in="SourceGraphic" in2="dispMap" scale="14" xChannelSelector="R" yChannelSelector="G" result="warped" />
+      <ns0:feGaussianBlur in="warped" stdDeviation="0.4" result="sdf" />
+      <ns0:feComponentTransfer in="sdf" result="crispAlpha">
+        <ns0:feFuncA type="linear" slope="3.0" intercept="-0.85" />
+      </ns0:feComponentTransfer>
+      <ns0:feComposite in="warped" in2="crispAlpha" operator="in" result="warpedInk" />
+      <ns0:feColorMatrix in="smoothNorm" type="matrix" values="0.04 0.05 0.10 0 0.84  0.04 0.05 0.10 0 0.84  0.04 0.05 0.10 0 0.85  0 0 0 0 1" result="shadeLight" />
+      <ns0:feBlend in="warpedInk" in2="shadeLight" mode="multiply" result="shaded" />
+      <ns0:feComposite in="shaded" in2="warpedInk" operator="in" />
+    </ns0:filter>
+    <ns0:filter id="warp-bottle-muscat" filterUnits="userSpaceOnUse" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <ns0:feImage href="[embedded data 6113382 chars; sha256=614baab47af244406630fb3e9568d66f968ff652491c3392dc2c73fcf57280cd]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" result="cutout" />
+      <ns0:feColorMatrix in="cutout" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" result="objAlpha" />
+      <ns0:feImage href="[embedded data 1007527 chars; sha256=d7707ba154e74c3ed5b77980b8b7ba022926002e21fc131192e06827faf82cb4]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" result="rawNorm" />
+      <ns0:feComposite in="rawNorm" in2="objAlpha" operator="in" result="maskedNorm" />
+      <ns0:feFlood flood-color="#8080ff" flood-opacity="1" result="neutral" />
+      <ns0:feComposite in="maskedNorm" in2="neutral" operator="over" result="normFull" />
+      <ns0:feGaussianBlur in="normFull" stdDeviation="2.8" result="smoothNorm" />
+      <ns0:feComponentTransfer in="smoothNorm" result="dispMap">
+        <ns0:feFuncR type="linear" slope="-0.65" intercept="0.825" />
+        <ns0:feFuncG type="linear" slope="0.55" intercept="0.225" />
+        <ns0:feFuncA type="discrete" tableValues="1 1" />
+      </ns0:feComponentTransfer>
+      <ns0:feDisplacementMap in="SourceGraphic" in2="dispMap" scale="14" xChannelSelector="R" yChannelSelector="G" result="warped" />
+      <ns0:feGaussianBlur in="warped" stdDeviation="0.4" result="sdf" />
+      <ns0:feComponentTransfer in="sdf" result="crispAlpha">
+        <ns0:feFuncA type="linear" slope="3.0" intercept="-0.85" />
+      </ns0:feComponentTransfer>
+      <ns0:feComposite in="warped" in2="crispAlpha" operator="in" result="warpedInk" />
+      <ns0:feColorMatrix in="smoothNorm" type="matrix" values="0.04 0.05 0.10 0 0.84  0.04 0.05 0.10 0 0.84  0.04 0.05 0.10 0 0.85  0 0 0 0 1" result="shadeLight" />
+      <ns0:feBlend in="warpedInk" in2="shadeLight" mode="multiply" result="shaded" />
+      <ns0:feComposite in="shaded" in2="warpedInk" operator="in" />
+    </ns0:filter>
+  </ns0:defs>
+  <ns0:g id="background">
+    <ns0:image href="[embedded data 1155231 chars; sha256=02003f3c4b2bac730fca376c83a4f49e2d0f248a6de10bd33c5acae292cc7a7f]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+  </ns0:g>
+  <ns0:g id="bottle-lemon" transform="translate(0, 0)">
+    <ns0:g data-edit-id="element-1" data-edit-kind="object">
+      <ns0:g mask="url(#mask-floor-fade)">
+        <ns0:g transform="translate(0, 787) scale(1, -0.78) translate(0, -787)" opacity="0.18" filter="url(#reflection-soft)">
+          <ns0:g>
+            <ns0:g transform="translate(0.0 0.0)">
+              <ns0:g id="instance-1-subject-bottle-lemon" transform="translate(0, 0)">
+                <ns0:image href="[embedded data 7170038 chars; sha256=118e24cf8a9e848fff4eb281b9520a06ffede99f22714a8cde027175ddc6954a]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+              </ns0:g>
+            </ns0:g>
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+    </ns0:g>
+    <ns0:g data-edit-id="element-2" data-edit-kind="object">
+      <ns0:g>
+        <ns0:g transform="translate(0.0 0.0)">
+          <ns0:g id="instance-2-subject-bottle-lemon" transform="translate(0, 0)">
+            <ns0:image href="[embedded data 7170038 chars; sha256=118e24cf8a9e848fff4eb281b9520a06ffede99f22714a8cde027175ddc6954a]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+    </ns0:g>
+    <ns0:g mask="url(#mask-bottle-lemon)">
+      <ns0:g filter="url(#warp-bottle-lemon)">
+        <ns0:g fill="#ffffff">
+          <ns0:g transform="translate(0.0 0.0)">
+            <ns0:g id="instance-3-label-lemon-title" transform="translate(0, 0)">
+              <ns0:g data-edit-id="element-3" data-edit-kind="text">
+                <ns0:text x="192" y="345" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="30" font-weight="500" letter-spacing="-1.2">스파클링</ns0:text>
+              </ns0:g>
+              <ns0:g data-edit-id="element-4" data-edit-kind="text">
+                <ns0:text x="192" y="400" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="42" font-weight="700" letter-spacing="-3.2">레몬에이드</ns0:text>
+              </ns0:g>
+              <ns0:g data-edit-id="element-5" data-edit-kind="text">
+                <ns0:text x="192" y="429" text-anchor="middle" font-family="'Roboto Condensed', sans-serif" font-size="14.2" font-weight="500" letter-spacing="-0.2">Fresh &amp; Fruitful Citrus Lemonade!</ns0:text>
+              </ns0:g>
+            </ns0:g>
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+      <ns0:g data-edit-id="element-6" data-edit-kind="text">
+        <ns0:text x="192" y="444" text-anchor="middle" fill="#ffffff" fill-opacity="0.94" font-family="'Roboto Condensed', sans-serif" font-size="8.6" font-weight="400" letter-spacing="-0.1">
+          <ns0:tspan x="192" dy="0">Satisfy your thirst with fresh &amp; mouthwatering</ns0:tspan>
+          <ns0:tspan x="192" dy="11">lemon &amp; sparkling water made refreshing &amp; crisp!</ns0:tspan>
+        </ns0:text>
+      </ns0:g>
+      <ns0:g data-edit-id="element-7" data-edit-kind="text">
+        <ns0:text x="286" y="734" text-anchor="end" fill="#ffffff" fill-opacity="0.88" font-family="'Roboto Condensed', sans-serif" font-size="10" font-weight="400">
+          <ns0:tspan x="286" dy="0">350ml</ns0:tspan>
+          <ns0:tspan x="286" dy="13">360kcal</ns0:tspan>
+        </ns0:text>
+      </ns0:g>
+    </ns0:g>
+  </ns0:g>
+  <ns0:g id="bottle-cherry" transform="translate(0, 0)">
+    <ns0:g data-edit-id="element-8" data-edit-kind="object">
+      <ns0:g mask="url(#mask-floor-fade)">
+        <ns0:g transform="translate(0, 787) scale(1, -0.78) translate(0, -787)" opacity="0.18" filter="url(#reflection-soft)">
+          <ns0:g>
+            <ns0:g transform="translate(0.0 0.0)">
+              <ns0:g id="instance-4-subject-bottle-cherry" transform="translate(0, 0)">
+                <ns0:image href="[embedded data 6199970 chars; sha256=cc77f7919e1e1e6bcd4a77b2570c03418af632fe8e4a470a32c60d431df272b9]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+              </ns0:g>
+            </ns0:g>
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+    </ns0:g>
+    <ns0:g data-edit-id="element-9" data-edit-kind="object">
+      <ns0:g>
+        <ns0:g transform="translate(0.0 0.0)">
+          <ns0:g id="instance-5-subject-bottle-cherry" transform="translate(0, 0)">
+            <ns0:image href="[embedded data 6199970 chars; sha256=cc77f7919e1e1e6bcd4a77b2570c03418af632fe8e4a470a32c60d431df272b9]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+    </ns0:g>
+    <ns0:g mask="url(#mask-bottle-cherry)">
+      <ns0:g filter="url(#warp-bottle-cherry)">
+        <ns0:g fill="#ffffff">
+          <ns0:g transform="translate(0.0 0.0)">
+            <ns0:g id="instance-6-label-cherry-title" transform="translate(0, 0)">
+              <ns0:g data-edit-id="element-10" data-edit-kind="text">
+                <ns0:text x="580" y="338" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="30" font-weight="500" letter-spacing="-1.2">스파클링</ns0:text>
+              </ns0:g>
+              <ns0:g data-edit-id="element-11" data-edit-kind="text">
+                <ns0:text x="580" y="391" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="42" font-weight="700" letter-spacing="-3.2">체리에이드</ns0:text>
+              </ns0:g>
+            </ns0:g>
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+    </ns0:g>
+    <ns0:g data-edit-id="element-12" data-edit-kind="object">
+      <ns0:g>
+        <ns0:g>
+          <ns0:g transform="translate(0.0 0.0)">
+            <ns0:g id="instance-7-subject-cherry-stem-fg" transform="translate(0, 0)">
+              <ns0:image href="[embedded data 5682434 chars; sha256=e592de575e50c66b3890d9edd10fbfe8629285ee677fea37848125ac4d68c0a5]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+            </ns0:g>
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+    </ns0:g>
+    <ns0:g mask="url(#mask-bottle-cherry)">
+      <ns0:g filter="url(#warp-bottle-cherry)">
+        <ns0:g fill="#ffffff">
+          <ns0:g transform="translate(0.0 0.0)">
+            <ns0:g id="instance-8-label-cherry-subtitle" transform="translate(0, 0)">
+              <ns0:g data-edit-id="element-13" data-edit-kind="text">
+                <ns0:text x="580" y="421" text-anchor="middle" font-family="'Roboto Condensed', sans-serif" font-size="13.8" font-weight="500" letter-spacing="-0.2">Refreshing &amp; Zesty Wild Cherryade!</ns0:text>
+              </ns0:g>
+            </ns0:g>
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+      <ns0:g data-edit-id="element-14" data-edit-kind="text">
+        <ns0:text x="580" y="436" text-anchor="middle" fill="#ffffff" fill-opacity="0.94" font-family="'Roboto Condensed', sans-serif" font-size="8.6" font-weight="400" letter-spacing="-0.1">
+          <ns0:tspan x="580" dy="0">Satisfy your thirst with too mouthwatering</ns0:tspan>
+          <ns0:tspan x="580" dy="11">cherry &amp; sparkling water made refreshing &amp; crisp!</ns0:tspan>
+        </ns0:text>
+      </ns0:g>
+      <ns0:g data-edit-id="element-15" data-edit-kind="text">
+        <ns0:text x="674" y="745" text-anchor="end" fill="#ffffff" fill-opacity="0.88" font-family="'Roboto Condensed', sans-serif" font-size="10" font-weight="400">
+          <ns0:tspan x="674" dy="0">350ml</ns0:tspan>
+          <ns0:tspan x="674" dy="13">360kcal</ns0:tspan>
+        </ns0:text>
+      </ns0:g>
+    </ns0:g>
+  </ns0:g>
+  <ns0:g id="bottle-muscat" transform="translate(0, 0)">
+    <ns0:g data-edit-id="element-16" data-edit-kind="object">
+      <ns0:g mask="url(#mask-floor-fade)">
+        <ns0:g transform="translate(0, 787) scale(1, -0.78) translate(0, -787)" opacity="0.18" filter="url(#reflection-soft)">
+          <ns0:g>
+            <ns0:g transform="translate(0.0 0.0)">
+              <ns0:g id="instance-9-subject-bottle-muscat" transform="translate(0, 0)">
+                <ns0:image href="[embedded data 6113382 chars; sha256=614baab47af244406630fb3e9568d66f968ff652491c3392dc2c73fcf57280cd]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+              </ns0:g>
+            </ns0:g>
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+    </ns0:g>
+    <ns0:g data-edit-id="element-17" data-edit-kind="object">
+      <ns0:g>
+        <ns0:g transform="translate(0.0 0.0)">
+          <ns0:g id="instance-10-subject-bottle-muscat" transform="translate(0, 0)">
+            <ns0:image href="[embedded data 6113382 chars; sha256=614baab47af244406630fb3e9568d66f968ff652491c3392dc2c73fcf57280cd]" x="0" y="0" width="1152" height="890" preserveAspectRatio="xMidYMid slice" />
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+    </ns0:g>
+    <ns0:g mask="url(#mask-bottle-muscat)">
+      <ns0:g filter="url(#warp-bottle-muscat)">
+        <ns0:g fill="#ffffff">
+          <ns0:g transform="translate(0.0 0.0)">
+            <ns0:g id="instance-11-label-muscat-title" transform="translate(0, 0)">
+              <ns0:g data-edit-id="element-18" data-edit-kind="text">
+                <ns0:text x="950" y="344" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="30" font-weight="500" letter-spacing="-1.2">스파클링</ns0:text>
+              </ns0:g>
+              <ns0:g data-edit-id="element-19" data-edit-kind="text">
+                <ns0:text x="950" y="398" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="35.5" font-weight="700" letter-spacing="-3.5">머스캣에이드</ns0:text>
+              </ns0:g>
+              <ns0:g data-edit-id="element-20" data-edit-kind="text">
+                <ns0:text x="950" y="429" text-anchor="middle" font-family="'Roboto Condensed', sans-serif" font-size="13.8" font-weight="500" letter-spacing="-0.2">Sweet &amp; Dynamic Clear Muscatade!</ns0:text>
+              </ns0:g>
+            </ns0:g>
+          </ns0:g>
+        </ns0:g>
+      </ns0:g>
+      <ns0:g data-edit-id="element-21" data-edit-kind="text">
+        <ns0:text x="950" y="444" text-anchor="middle" fill="#ffffff" fill-opacity="0.94" font-family="'Roboto Condensed', sans-serif" font-size="8.6" font-weight="400" letter-spacing="-0.1">
+          <ns0:tspan x="950" dy="0">Satisfy your thirst with the mouthwatering</ns0:tspan>
+          <ns0:tspan x="950" dy="11">muscat &amp; sparkling water made sweet just for you!</ns0:tspan>
+        </ns0:text>
+      </ns0:g>
+      <ns0:g data-edit-id="element-22" data-edit-kind="text">
+        <ns0:text x="1044" y="753" text-anchor="end" fill="#ffffff" fill-opacity="0.88" font-family="'Noto Sans KR', sans-serif" font-size="10" font-weight="400">
+          <ns0:tspan x="1044" dy="0">청포도에이드 350ml</ns0:tspan>
+        </ns0:text>
+      </ns0:g>
+    </ns0:g>
+  </ns0:g>
+</ns0:svg>
